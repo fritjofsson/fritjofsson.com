@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carl Fritjofsson</title>
+<meta name="description" content="Swedish founder turned early-stage investor. Venture Partner at Creandum, angel investor since 2012. Deep house DJ as c.legs.">
+<meta name="theme-color" content="#1E1F21">
+<meta property="og:title" content="Carl Fritjofsson">
+<meta property="og:description" content="Founder turned investor. Swede in California. Deep house as c.legs.">
+<meta property="og:url" content="https://www.fritjofsson.com">
+<meta property="og:type" content="website">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('cf-theme'); } catch (e) {}
+    var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    var chosen = t === 'light' || t === 'dark';
+    if (!chosen) t = mq && mq.matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    /* no choice saved yet: keep following the device if it switches (e.g. auto dark mode at sunset) */
+    if (!chosen && mq) {
+      var follow = function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem('cf-theme'); } catch (x) {}
+        if (saved !== 'light' && saved !== 'dark') document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+      };
+      if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Silkscreen:wght@400;700&family=Press+Start+2P&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E4E4E0; --panel:#EFEFEC; --line:#CFCFCA; --hi:#FFFFFF;
+  --ink:#111214; --muted:#5E6064; --ring:#D9D9D5; --tick:#BDBDB8;
+  --key:#D9D9D5; --key-sh:#B5B5B0; --paper:#FAFAF8; --tile:#FFFFFF;
+  --lcd:#C9D1B4; --lcd-ink:#22261C; --lcd-off:#B7BFA2; --lcd-dim:#7F876B;
+  --blue:#2F6FE8; --orange:#F4622C; --yellow:#E8C04A; --green:#3A4A34;
+  --pad:clamp(16px,4vw,48px);
+  --sgap:clamp(52px,8vh,96px); /* one gap between every section, and around CF-01 */
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1E1F21; --panel:#2B2C2F; --line:#3A3B3F; --hi:#3E3F43; --ink:#ECECE8; --muted:#A2A4A8;
+    --ring:#3A3B3F; --tick:#4D4F54; --key:#3A3B3F; --key-sh:#151618; --paper:#2B2C2F; --tile:#333437; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1E1F21; --panel:#2B2C2F; --line:#3A3B3F; --hi:#3E3F43; --ink:#ECECE8; --muted:#A2A4A8;
+  --ring:#3A3B3F; --tick:#4D4F54; --key:#3A3B3F; --key-sh:#151618; --paper:#2B2C2F; --tile:#333437; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .35s ease,color .35s ease}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+::selection{background:var(--orange);color:#111214}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:980px;margin:0 auto}
+.led{width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange);animation:led .4918s steps(1,end) infinite}
+@keyframes led{0%{opacity:1}25%{opacity:.28}}
+
+/* theme switch */
+.toggle{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:14px;z-index:40;display:flex;align-items:center;gap:7px;height:36px;padding:0 9px 0 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi);font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted);min-height:36px}
+.track{position:relative;width:38px;height:22px;border-radius:999px;background:var(--key);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--orange);box-shadow:0 1px 0 #B9531F;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.toggle:active .thumb{width:20px}
+.ti{width:16px;height:16px;color:var(--ink);opacity:.8}
+.ti-moon{display:none}
+[data-theme="dark"] .ti-sun{display:none}
+[data-theme="dark"] .ti-moon{display:block}
+[data-theme="dark"] .thumb{transform:translateX(16px)}
+
+html.cc,html.cc *{cursor:none !important}
+.c-dot,.c-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:60;border-radius:50%;mix-blend-mode:difference;opacity:0;transition:opacity .2s}
+html.cc .c-dot,html.cc .c-ring{opacity:1}
+.c-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#FFFFFF;transition:opacity .2s,transform .15s}
+.c-ring{width:26px;height:26px;margin:-13px 0 0 -13px;border:1.5px solid #FFFFFF;transition:opacity .2s,width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1),margin .25s cubic-bezier(.2,.8,.2,1)}
+html.cc.c-out .c-dot,html.cc.c-out .c-ring{opacity:0}
+.c-ripple{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid #FFFFFF;mix-blend-mode:difference;pointer-events:none;z-index:59;animation:ripple .55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ripple{from{opacity:.9;transform:var(--at) scale(1)}to{opacity:0;transform:var(--at) scale(2.6)}}
+
+/* sticky bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:var(--panel);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .35s}
+.bar.on{transform:none}
+.bar-in{max-width:980px;height:56px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;align-items:center;gap:16px}
+@media (max-width:1260px){.bar-in{padding-right:128px}}
+.chip{display:flex;align-items:center;gap:10px}
+.chip-lcd{display:inline-grid;place-items:center}.chip-lcd>span{grid-area:1/1;transition:opacity .2s}
+.cl-up{opacity:0;font-family:var(--mono);font-weight:700}
+.chip:hover .cl-cf{opacity:0}.chip:hover .cl-up{opacity:1}
+.chip-lcd{font-family:"Doto",var(--mono);font-weight:900;font-size:22px;line-height:1;color:var(--lcd-ink);background-color:var(--lcd);background-image:radial-gradient(circle,var(--lcd-off) 1px,transparent 1.3px);background-size:5px 5px;padding:6px 10px;border-radius:6px;box-shadow:inset 0 1px 4px rgba(20,20,20,.3)}
+.bar nav{display:flex;gap:22px;font-size:15px}
+.bar nav a{color:var(--muted);transition:color .2s}
+.bar nav a:hover{color:var(--ink)}
+@media (max-width:620px){.bar-in{padding-left:14px;padding-right:108px;gap:12px}.chip .led{display:none}.chip-lcd{font-size:17px;padding:5px 8px}.cl-cf{opacity:0}.cl-up{opacity:1}.bar nav{flex:1;justify-content:space-between;gap:6px;font-size:14px}}
+@media (max-width:380px){.bar nav{font-size:13px}}
+
+/* keys */
+.keys{width:100%;max-width:680px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;gap:12px}
+.key{display:flex;flex-direction:column;align-items:center;gap:11px;font-size:14px;font-weight:500;padding:4px;min-width:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* CF-01 pads: dark rubber at rest, lit from underneath in the section colour */
+.well{position:relative;display:block;padding:5px;border-radius:16px;background:color-mix(in srgb,var(--panel) 82%,#000);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.18),0 1px 0 rgba(255,255,255,.55)}
+.key .cap{--rest:#2C2D30;position:relative;display:block;width:clamp(56px,9vw,80px);aspect-ratio:1;border-radius:11px;background:var(--rest);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 3px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);
+  transition:background .5s ease,box-shadow .5s ease,filter .4s ease,transform .12s cubic-bezier(.2,.8,.2,1)}
+.key .cap::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(70% 70% at 50% 45%,var(--cap),transparent 75%);opacity:0;transition:opacity .45s ease}
+.key:hover .cap,.key:focus-visible .cap{background:var(--cap);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 3px rgba(0,0,0,.12),0 0 18px -2px color-mix(in srgb,var(--cap) 80%,transparent);transition-duration:.2s}
+.key:hover .cap::before,.key:focus-visible .cap::before{opacity:0}
+.key.hit .cap{background:var(--cap);filter:brightness(1.18) saturate(1.1);transform:scale(.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px color-mix(in srgb,var(--cap) 60%,#fff),0 0 30px 4px var(--cap);transition:transform .05s,background 0s,box-shadow 0s,filter 0s}
+.key.hit .cap::before{opacity:0}
+.ripple{position:absolute;inset:5px;border-radius:11px;border:2px solid var(--cap);pointer-events:none;animation:ripple .65s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes ripple{from{opacity:.85;transform:scale(1)}to{opacity:0;transform:scale(1.75)}}
+.key:focus-visible{outline:none}.key:focus-visible .well{outline:2px solid var(--orange);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ripple{display:none}.key .cap{transition:none}}
+.c-blue{--cap:#2F6FE8;--cap-sh:#1F4FB0;--glyph:#FFFFFF}
+.c-white{--cap:#D3D4CF;--cap-sh:#A9AAA5}
+.c-orange{--cap:#F4622C;--cap-sh:#BC4416;--glyph:#FFFFFF}
+.c-yellow{--cap:#E8C04A;--cap-sh:#B08C2A;--glyph:#111214}
+[data-theme="dark"] .keys .c-blue{--cap:#2A62CF}[data-theme="dark"] .keys .c-white{--cap:#E6E6E2}[data-theme="dark"] .keys .c-orange{--cap:#DC5823}[data-theme="dark"] .keys .c-yellow{--cap:#CFAB45}
+.c-ink{--cap:#2A2B2E;--cap-sh:#0B0B0C;--glyph:#FFFFFF}
+
+/* CF-01 hero */
+.hero{display:flex;flex-direction:column;padding:var(--sgap) var(--pad) 0}
+.device{width:100%;max-width:980px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:32px;box-shadow:inset 0 1px 0 var(--hi),0 40px 80px -40px rgba(0,0,0,.28);padding:clamp(18px,3vw,30px) clamp(16px,4.5vw,56px) clamp(26px,4vw,44px);display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3.4vh,36px);opacity:0;transform:translateY(14px) scale(.985);animation:arrive 1s cubic-bezier(.2,.8,.2,1) .1s forwards;transition:background-color .35s,border-color .35s;min-height:calc(100vh - 2 * var(--sgap));min-height:min(calc(100svh - 2 * var(--sgap)),940px)}
+.device{position:relative}
+.device .lcd{margin-top:clamp(4px,1.5vh,16px)}
+.grille-band{flex:1 1 0;min-height:0;width:100%;max-width:780px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+/* speaker grille: straight rows of punched holes, sized in whole holes so no hole is ever cut */
+.holes{--hole:rgba(17,18,20,.46);--lip:rgba(255,255,255,.7);width:0;height:0;
+  background-image:radial-gradient(circle at 50% 46%,var(--hole) 0 2.3px,transparent 2.7px),radial-gradient(circle at 50% 58%,var(--lip) 0 2.3px,transparent 2.7px);
+  background-size:var(--pitch,11px) var(--pitch,11px);transform-origin:50% 50%}
+[data-theme="dark"] .holes{--hole:rgba(10,11,12,.6);--lip:rgba(255,255,255,.2)}
+.scroll-hint{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);transition:opacity .4s}
+.scroll-hint i{font-style:normal;display:inline-block;animation:nudge .9836s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.scrolled .scroll-hint{opacity:0}
+@media (prefers-reduced-motion:reduce){.scroll-hint i{animation:none}}
+[data-theme="dark"] .device{--panel:#787975;--ink:#111214;--muted:#26282B;--line:rgba(17,18,20,.24);--hi:rgba(255,255,255,.22);--ring:#6A6B67;--tick:#5C5D59;--key:#8A8B87;--key-sh:#5C5D59;color:var(--ink)}
+@keyframes arrive{to{opacity:1;transform:none}}
+.dev-top{width:100%;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.dev-top .beat{display:flex;align-items:center;gap:8px}
+.lcd{position:relative;width:100%;max-width:780px;border-radius:12px;background-color:var(--lcd);background-image:radial-gradient(circle,var(--lcd-off) 1.2px,transparent 1.5px);background-size:6px 6px;box-shadow:inset 0 2px 8px rgba(20,20,20,.35),0 0 0 7px var(--ring);padding:12px clamp(12px,2.4vw,24px);color:var(--lcd-ink)}
+.lcd::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 38%)}
+.lcd-meta{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em}
+.pager{display:flex;gap:5px}
+.pager i{width:16px;height:5px;background:var(--lcd-dim);opacity:.45;transition:opacity .2s}
+.pager i.on{background:var(--lcd-ink);opacity:1}
+.lcd-text{font-family:"Doto",var(--mono);font-weight:900;font-size:var(--lcdfs,64px);line-height:1.2;height:1.2em;white-space:nowrap;text-align:center;letter-spacing:.02em;margin:4px 0 2px}
+.cur{display:inline-block;width:.42em;height:.78em;background:currentColor;vertical-align:-.04em;margin-left:.08em;animation:blink 1s steps(1,end) infinite}
+.cur.solid{animation:none;opacity:1}
+.cur.hold{animation:none;opacity:0}
+@keyframes blink{50%{opacity:0}}
+.hero-sub{font-size:clamp(15px,1.6vw,18px);color:var(--muted);text-align:center;max-width:62ch}
+
+/* about strip */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:clamp(28px,4vw,44px);padding-top:clamp(22px,3vw,30px);border-top:1px solid var(--line)}
+.facts h3{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.04em;margin-bottom:10px}
+.facts p{font-size:clamp(16px,1.7vw,19px);line-height:1.5;max-width:30ch}
+.facts a{border-bottom:1px solid var(--muted);transition:border-color .2s}
+.facts a:hover{border-color:var(--ink)}
+@media (max-width:760px){.facts{grid-template-columns:1fr}}
+
+/* panels */
+.sec{padding:0 var(--pad);margin-top:var(--sgap);scroll-margin-top:72px}
+.panel{position:relative;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:32px;box-shadow:inset 0 1px 0 var(--hi),0 40px 80px -50px rgba(0,0,0,.3);padding:clamp(22px,4vw,48px);transition:background-color .35s,border-color .35s}
+.panel-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:clamp(24px,4.5vh,44px)}
+.panel h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.tag{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);padding:4px 9px;border:1px solid var(--line);border-radius:6px;transform:translateY(-6px)}
+.head-note{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media (max-width:640px){.head-note{margin-left:0;width:100%}}
+.p-blue{--panel:#2F6FE8;--ink:#FFFFFF;--muted:rgba(255,255,255,.8);--line:rgba(255,255,255,.26);--hi:rgba(255,255,255,.22);--ring:rgba(10,30,80,.28);--tick:rgba(255,255,255,.32)}
+.p-paper{--panel:#D3D4CF;--ink:#111214;--muted:#4E5054;--line:rgba(17,18,20,.14);--hi:rgba(255,255,255,.6);--tile:#F6F6F3;--ring:#C3C4BF;--tick:#A9AAA5}
+[data-theme="dark"] .p-paper{--panel:#2B2C2F;--tile:#333437;--ink:#ECECE8;--muted:#A2A4A8;--line:#3A3B3F;--hi:#3E3F43;--ring:#3A3B3F;--tick:#4D4F54}
+.p-orange{--panel:#F4622C;--ink:#FFFFFF;--muted:rgba(255,255,255,.86);--line:rgba(255,255,255,.42);--hi:rgba(255,255,255,.3);--ring:rgba(120,30,0,.25)}
+.p-yellow{--panel:#E8C04A;--tile:rgba(255,255,255,.38);--ink:#111214;--muted:rgba(17,18,20,.74);--line:rgba(17,18,20,.2);--hi:rgba(255,255,255,.35)}
+
+[data-theme="dark"] .p-blue{--panel:#2A62CF}
+[data-theme="dark"] .p-orange{--panel:#DC5823}
+[data-theme="dark"] .p-yellow{--panel:#CFAB45;--tile:rgba(255,255,255,.22)}
+
+/* CF-02 knobs */
+.knobs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 10px;justify-items:center}
+.knob{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.knob svg{width:clamp(66px,7.6vw,88px);height:auto;overflow:visible}
+.knob .tick{fill:var(--tick);transition:fill .15s}
+.knob .tick.on{fill:var(--ink)}
+.knob .ind{transform-box:view-box;transform-origin:48px 48px}
+.k-num{font-family:var(--mono);font-size:clamp(20px,2.4vw,26px);font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px}
+.k-label{font-size:13px;color:var(--muted);line-height:1.3;max-width:14ch}
+@media (max-width:900px){.knobs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.knobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* CF-03 tiles */
+.tiles{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:116px;height:100%;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--line);background:var(--tile);overflow:hidden;transition:color .3s ease,border-color .3s ease}
+.tile::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:0;height:0;border-radius:50%;background:var(--brand);transform:translate(-50%,-50%);transition:width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1)}
+.tile:hover::before,.tile:focus-visible::before{width:680px;height:680px}
+.tile:hover,.tile:focus-visible{color:var(--on);border-color:transparent}
+.t-name{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.t-tag{font-size:13px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .3s ease .05s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .t-tag,.tile:focus-visible .t-tag{opacity:.92;transform:none}
+@media (hover:none){.t-tag{opacity:1;transform:none;color:var(--muted)}}
+.js .tiles:not(.in) li{opacity:0;transform:translateY(10px)}
+.tiles.in li{animation:pop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 26ms)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* CF-04 music */
+.music-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,32px);align-items:center}
+.mini-lcd{position:relative;border-radius:10px;background-color:var(--lcd);background-image:radial-gradient(circle,var(--lcd-off) 1.1px,transparent 1.4px);background-size:6px 6px;box-shadow:inset 0 2px 8px rgba(20,20,20,.35),0 0 0 6px var(--ring);padding:12px 16px;color:var(--lcd-ink)}
+.mini-lcd .lcd-meta{margin-bottom:6px}
+#music .panel{position:relative}
+.music-side{display:flex;align-items:center}
+.music-side p{color:var(--muted);font-size:15px;line-height:1.5}
+.music-side .keys{grid-template-columns:repeat(3,max-content);justify-items:start;gap:16px;max-width:none}
+.deck{container:deck / inline-size;display:flex;flex-wrap:wrap;align-items:center;gap:18px clamp(16px,2vw,22px)}
+.deck>.music-links{flex:none}
+/* keys and display share one body and one bezel */
+.unit{display:flex;align-items:stretch;gap:10px;flex:1 1 0;min-width:420px;padding:7px 9px 7px 7px;border-radius:12px;background:#141516;
+  box-shadow:0 0 0 5px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.4)}
+.unit .rocker{flex:none;align-self:flex-end}
+/* CF-04 display: red segment readouts on black, time-circuit style */
+.tc{position:relative;container-type:inline-size;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;padding:1px 0 0}
+.tc-cell{display:flex;flex-direction:column;flex:1 1 auto}
+.tc-trk{flex:.6 1 auto}.tc-st{flex:.7 1 auto}
+.tc{--dw:clamp(14px,7.2cqi,30px)}
+.tc-win{display:flex;align-items:center;justify-content:center;gap:calc(var(--dw)*.75);height:calc(var(--dw)*2.9);padding:0 8px;border-radius:3px;background:radial-gradient(120% 140% at 50% 0%,#1a0605 0%,#070303 70%);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.05)}
+.tc-lbl{display:block;margin-top:5px;font-family:var(--mono);font-size:clamp(8px,2cqi,10px);font-weight:600;letter-spacing:.14em;line-height:1;color:#A4A49F;text-align:center}
+.tc-lbl2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.seg7{display:flex;align-items:center;gap:calc(var(--dw)*.16);transform:skewX(-7deg)}
+.seg7 svg{width:var(--dw);height:calc(var(--dw)*1.8);overflow:visible}
+.seg7 polygon{fill:#2E0806}
+.seg7 polygon.on{fill:#FF3A22;filter:drop-shadow(0 0 1.5px rgba(255,58,34,.9)) drop-shadow(0 0 5px rgba(255,40,20,.45))}
+.seg7 .col{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--dw)*.46);height:calc(var(--dw)*1.8);width:calc(var(--dw)*.3)}
+.seg7 .col i{width:calc(var(--dw)*.24);height:calc(var(--dw)*.24);border-radius:1px;background:#FF3A22;box-shadow:0 0 4px rgba(255,58,34,.8)}
+.tc.playing .seg7 .col i{animation:blink 1s steps(1,end) infinite}
+.tc-led{display:block;width:calc(var(--dw)*.62);height:calc(var(--dw)*.62);border-radius:50%;background:#3A0B08;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.tc-led.on{background:#FF3A22;box-shadow:0 0 6px #FF3A22,0 0 12px rgba(255,40,20,.45)}
+.tc-led.pulse{animation:ledpulse .4918s ease-out infinite}
+@keyframes ledpulse{0%{background:#FF3A22;box-shadow:0 0 7px #FF3A22,0 0 14px rgba(255,40,20,.55)}70%,100%{background:#6A140D;box-shadow:0 0 0 rgba(255,40,20,0)}}
+.music-links .plink{min-width:0;gap:12px;padding:0 14px 0 16px}
+/* the row needs ~840px; below that the display takes its own line instead of pushing the links out */
+/* wide: links on the left (lined up with CF-05's), then the keys, the display furthest right */
+.deck>.music-links{order:1}.deck>.unit{order:2}
+@container deck (max-width:860px){.deck>.unit{order:0;flex-basis:100%;min-width:0}.deck>.music-links{order:1}}
+@media (max-width:560px){.deck{flex-direction:column;align-items:stretch}.deck>.unit{flex:none}.unit{flex-direction:column;align-items:center;gap:6px;padding:9px 9px 12px}.unit .tc{order:-1;flex:none;align-self:stretch;width:100%;--dw:min(6.4vw,26px)}.unit .rocker{align-self:center}}
+.vfd{position:relative;width:min(300px,100%);padding:10px 12px 9px;border-radius:8px;background:#0C1114;color:#7CF6E4;font-family:"Silkscreen",var(--mono);
+  box-shadow:0 0 0 5px rgba(0,0,0,.2),inset 0 2px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.04);text-shadow:0 0 6px rgba(124,246,228,.6)}
+.vfd::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.vfd-top{display:flex;align-items:flex-end;gap:12px;line-height:1}
+.vfd-mode{font-size:14px;width:14px}
+.vfd-trk{display:flex;align-items:flex-end;gap:5px}
+.vfd-trk small{font-size:8px;letter-spacing:.05em;opacity:.8;margin-bottom:3px}
+.seg{position:relative;font-size:26px;font-weight:700;letter-spacing:.04em}
+.seg b{font-weight:700}
+.seg .ghost{position:absolute;inset:0;opacity:.09;text-shadow:none}
+
+
+/* play / stop: chrome cassette-deck keys that latch */
+.rocker{--t:7px;display:flex;gap:5px;padding:8px 8px 0;margin-top:var(--t);border-radius:7px 7px 5px 5px;background:#0A0B0C;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.75)}
+.rk{width:68px;height:76px;padding:10px 9px 9px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.01em;color:#2B2D31;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 3px),linear-gradient(#F4F5F7,#C9CCD1);
+  border-radius:4px 4px 9px 9px;box-shadow:0 var(--t) 0 #6E7176,0 calc(var(--t) + 4px) 9px rgba(0,0,0,.38);
+  transform:translateY(calc(var(--t) * -1));transition:transform .07s ease,box-shadow .07s ease,background .12s}
+.rk i{font-style:normal;font-size:18px;line-height:1}
+.rk.on{transform:translateY(0);background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px),linear-gradient(#C4C7CC,#B4B7BC);
+  box-shadow:0 0 0 #6E7176,inset 0 3px 6px rgba(0,0,0,.25)}
+.rk:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* walkman key: long, metal, deep travel */
+.wm{display:flex;flex-direction:column;align-items:center;gap:10px}
+.wm-key{display:flex;align-items:center;justify-content:center;width:96px;height:34px;border-radius:5px;cursor:pointer;
+  background:repeating-linear-gradient(90deg,#C7CACE 0 2px,#BFC2C6 2px 4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 0 #7E8287,0 7px 2px rgba(0,0,0,.25);
+  transform:translateY(-6px);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1)}
+.wm-key svg{width:34px;height:14px;fill:#3A3C40;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.wm-key:hover{transform:translateY(-5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 5px 0 #7E8287,0 6px 2px rgba(0,0,0,.25)}
+.wm-key:active{transform:translateY(0);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 #7E8287,0 1px 1px rgba(0,0,0,.25);transition-duration:.04s}
+.wm-label{font-size:14px;font-weight:500}
+.pl-title{margin-top:8px;overflow:hidden;white-space:nowrap;font-family:"Doto",var(--mono);font-weight:900;font-size:clamp(17px,2vw,22px);line-height:1.2}
+.pl-title span{display:inline-block;padding-right:3em}
+.pl-title.scroll span{animation:marquee var(--dur,12s) linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.plinks{display:grid;gap:10px}
+.plink{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-width:150px;height:48px;padding:0 16px 0 18px;
+  border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-family:inherit;font-size:16px;font-weight:500;line-height:1;text-decoration:none;cursor:pointer;
+  transition:color .3s ease,border-color .3s ease,transform .1s ease}
+.plink::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:0;height:0;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1)}
+.plink:hover::before,.plink:focus-visible::before{width:420px;height:420px}
+.plink:hover,.plink:focus-visible{color:var(--panel);border-color:var(--ink);outline:none}
+.plink i{font-style:normal;font-size:14px;opacity:.55;transition:transform .3s ease,opacity .3s ease}
+.plink:hover i,.plink:focus-visible i{opacity:1;transform:translate(2px,-2px)}
+.plink:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.plink::before{transition:none}}
+.music-links{grid-template-columns:repeat(3,max-content);gap:10px}
+.sc-host{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:0;bottom:0}
+.music-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:start}
+.dj-pic{margin:4px 0 clamp(22px,4vh,34px);width:clamp(180px,22vw,280px);aspect-ratio:1;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 5px rgba(0,0,0,.25)}
+.dj-pic img{display:block;width:100%;height:100%;object-fit:cover}
+/* CF-04 photo as an old screen: scanlines, curved glass, flicker, power-on, beat glitch */
+.dj-pic{position:relative;isolation:isolate}
+.dj-pic .scr{position:absolute;inset:0;transform-origin:50% 50%}
+.dj-pic::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
+.dj-pic::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(170deg,rgba(255,255,255,.08),transparent 38%),radial-gradient(120% 120% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.dj-pic .slice{position:absolute;inset:0;z-index:1;background:url(c-legs.jpg) center/cover;opacity:0;pointer-events:none}
+.dj-pic.glitch .slice{opacity:1}
+.dj-pic .s1{clip-path:inset(var(--a1,30%) 0 var(--b1,60%) 0);transform:translateX(var(--x1,8px));filter:saturate(1.6) hue-rotate(-12deg)}
+.dj-pic .s2{clip-path:inset(var(--a2,62%) 0 var(--b2,28%) 0);transform:translateX(var(--x2,-6px));filter:saturate(1.6) hue-rotate(10deg)}
+.dj-pic.glitch img{transform:translateX(var(--j,1px))}
+.dj-pic .flick,.dj-pic .flut{position:absolute;inset:0;z-index:2;pointer-events:none;background:#fff;opacity:0}
+.dj-pic.live .flut{animation:flut .16s steps(2,end) infinite}
+.dj-pic.live .flick{animation:flick 9.3s linear infinite}
+@keyframes flut{0%{opacity:.015}50%{opacity:.045}}
+@keyframes flick{0%,86%,100%{opacity:0}87%{opacity:.16}88%{opacity:0}89%{opacity:.1}90.5%{opacity:0}91%{opacity:.06;background:#000}92%{opacity:0}}
+.js-pic .dj-pic:not(.pwr) .scr{transform:scale(.5,.006);filter:brightness(4)}
+.dj-pic.pwr .scr{animation:pwr .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pwr{0%{transform:scale(.5,.006);filter:brightness(4)}35%{transform:scale(1,.012);filter:brightness(3)}100%{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.dj-pic .flut,.dj-pic .flick,.dj-pic .scr{animation:none!important}}
+@media (max-width:760px){.music-top{grid-template-columns:1fr;gap:0}.dj-pic{order:2;width:100%;max-width:360px;margin:0 0 clamp(22px,4vh,30px)}}
+.music-copy{font-size:clamp(17px,2vw,22px);line-height:1.4;letter-spacing:-.01em;max-width:44ch;margin:-8px 0 clamp(22px,4vh,34px)}
+@media (prefers-reduced-motion: reduce){.rk,.wm-key{transition:none}.tc-led.pulse,.tc.playing .seg7 .col i{animation:none}}
+
+/* CF-05 contact */
+.contact-keys{grid-template-columns:repeat(3,max-content);gap:10px}
+.key{cursor:pointer}
+.contact-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.env{width:clamp(34px,4.2vw,52px);height:auto;fill:var(--lcd-ink);flex:none;animation:envblink .9836s steps(1,end) infinite}
+@keyframes envblink{0%{opacity:1}50%{opacity:.25}}
+.hello-vfd{width:min(440px,100%);justify-self:end;display:flex;align-items:center;min-height:clamp(64px,8vw,96px);padding:clamp(14px,2vw,22px) clamp(18px,2.4vw,28px);box-shadow:0 0 0 5px rgba(0,0,0,.25),inset 0 2px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.04)}
+.vfd-time{margin-left:auto}
+.vfd-clock{position:absolute;top:8px;right:11px;font-size:10px;letter-spacing:.08em;line-height:1;opacity:.75}
+.vfd-clock b{font-weight:inherit;animation:blink 1s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){.vfd-clock b{animation:none}}
+.vfd-msg{font-size:clamp(17px,2.5vw,28px);letter-spacing:.04em;line-height:1.3;white-space:nowrap;min-width:13.5ch;min-height:1.3em}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr}.hello-vfd{justify-self:center}.contact-keys{justify-content:center;justify-self:center}}
+@media (max-width:560px){.music-links,.contact-keys{grid-template-columns:1fr;width:100%;justify-self:stretch}.plink{width:100%}}
+@media (prefers-reduced-motion: reduce){.env{animation:none}}
+footer{padding:var(--sgap) var(--pad) 32px}
+.fine{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fine a:hover{color:var(--ink)}
+.fine-l{display:inline-flex;align-items:center;gap:8px}
+.made{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.flag-a{display:inline-flex;border:0;transition:transform .15s}.flag-a:hover{transform:translateY(-1px) scale(1.12)}
+.made .flag-a+.flag-a{margin-right:-4px}
+.fine{flex-wrap:wrap;row-gap:10px}.fine-l{flex-wrap:wrap;row-gap:6px}.fine a{white-space:nowrap}
+.flag{width:16px;height:10px;border-radius:1.5px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .device{animation:none;opacity:1;transform:none}
+  .led,.cur{animation:none}
+  .js .tiles:not(.in) li{opacity:1;transform:none}
+  .tiles.in li{animation:none}
+  .key .cap,.bar,.thumb,.tile::before{transition:none}
+}
+</style>
+</head>
+<body>
+
+<button class="toggle" type="button" id="themeToggle" aria-label="Switch colour theme"><span class="track" aria-hidden="true"><span class="thumb"></span></span><svg class="ti ti-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="ti ti-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+
+<div class="c-ring" aria-hidden="true"></div><div class="c-dot" aria-hidden="true"></div>
+
+<div class="bar" aria-hidden="true">
+  <div class="bar-in">
+    <a class="chip" href="#top" tabindex="-1" title="back to top"><span class="chip-lcd"><span class="cl-cf">CF</span><span class="cl-up">↑</span></span><span class="led"></span></a>
+    <nav>
+      <a href="#about" tabindex="-1">about</a>
+      <a href="#portfolio" tabindex="-1">portfolio</a>
+      <a href="#music" tabindex="-1">music</a>
+      <a href="#contact" tabindex="-1">contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <h1 class="sr-only">Carl Fritjofsson</h1>
+  <div class="device">
+    <div class="dev-top">
+      <span>CF-01</span>
+      <span class="beat"><span class="led"></span>122</span>
+    </div>
+    <div class="lcd" aria-hidden="true">
+      <div class="lcd-meta"><span id="lcdMode">01 MONOGRAM</span><span class="pager"><i class="on"></i><i></i><i></i></span></div>
+      <div class="lcd-text"><span id="lcdText">CF</span><span class="cur" id="lcdCur"></span></div>
+    </div>
+    <p class="hero-sub">fan of dreams. 2x founder &gt; VC &gt; angel.<br>swede in California. music as C.legs.</p>
+    <nav class="keys" aria-label="Main"><a class="key c-blue" href="#about" data-drum="kick"><span class="well" aria-hidden="true"><span class="cap"></span></span><span>about.</span></a><a class="key c-white" href="#portfolio" data-drum="snare"><span class="well" aria-hidden="true"><span class="cap"></span></span><span>portfolio.</span></a><a class="key c-orange" href="#music" data-drum="hat"><span class="well" aria-hidden="true"><span class="cap"></span></span><span>music.</span></a><a class="key c-yellow" href="#contact" data-drum="clap"><span class="well" aria-hidden="true"><span class="cap"></span></span><span>contact.</span></a></nav>
+    <div class="grille-band" aria-hidden="true"><div class="holes"></div></div>
+    <a class="scroll-hint" href="#about" tabindex="-1" aria-hidden="true">scroll. <i>↓</i></a>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="about" aria-labelledby="spec-title">
+    <div class="wrap panel p-blue">
+      <div class="panel-head"><span class="tag">CF-02</span><h2 id="spec-title">about.</h2></div>
+      <div class="knobs"><div class="knob" data-max="10" data-frac="0.45" data-value="2" data-prefix="" data-suffix="">
+          <svg aria-hidden="true" viewBox="0 0 96 96"><circle class="tick" cx="18.3" cy="77.7" r="2"></circle><circle class="tick" cx="8.1" cy="61.0" r="2"></circle><circle class="tick" cx="6.5" cy="41.4" r="2"></circle><circle class="tick" cx="14.0" cy="23.3" r="2"></circle><circle class="tick" cx="28.9" cy="10.6" r="2"></circle><circle class="tick" cx="48.0" cy="6.0" r="2"></circle><circle class="tick" cx="67.1" cy="10.6" r="2"></circle><circle class="tick" cx="82.0" cy="23.3" r="2"></circle><circle class="tick" cx="89.5" cy="41.4" r="2"></circle><circle class="tick" cx="87.9" cy="61.0" r="2"></circle><circle class="tick" cx="77.7" cy="77.7" r="2"></circle>
+            <circle cx="48" cy="48" r="34" fill="var(--ring)"></circle>
+            <circle cx="48" cy="48" r="26" fill="#8C8D8F"></circle>
+            <g class="ind"><line x1="48" y1="48" x2="48" y2="27" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></line></g>
+          </svg>
+          <span class="k-num" aria-hidden="true">2</span>
+          <span class="k-label"><span class="sr-only k-sr">2 </span>companies founded</span>
+        </div><div class="knob" data-max="100" data-frac="0.8" data-value="40" data-prefix="$" data-suffix="M">
+          <svg aria-hidden="true" viewBox="0 0 96 96"><circle class="tick" cx="18.3" cy="77.7" r="2"></circle><circle class="tick" cx="8.1" cy="61.0" r="2"></circle><circle class="tick" cx="6.5" cy="41.4" r="2"></circle><circle class="tick" cx="14.0" cy="23.3" r="2"></circle><circle class="tick" cx="28.9" cy="10.6" r="2"></circle><circle class="tick" cx="48.0" cy="6.0" r="2"></circle><circle class="tick" cx="67.1" cy="10.6" r="2"></circle><circle class="tick" cx="82.0" cy="23.3" r="2"></circle><circle class="tick" cx="89.5" cy="41.4" r="2"></circle><circle class="tick" cx="87.9" cy="61.0" r="2"></circle><circle class="tick" cx="77.7" cy="77.7" r="2"></circle>
+            <circle cx="48" cy="48" r="34" fill="var(--ring)"></circle>
+            <circle cx="48" cy="48" r="26" fill="#111214"></circle>
+            <g class="ind"><line x1="48" y1="48" x2="48" y2="27" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></line></g>
+          </svg>
+          <span class="k-num" aria-hidden="true">$40M</span>
+          <span class="k-label"><span class="sr-only k-sr">$40M </span>raised as a founder</span>
+        </div><div class="knob" data-max="50" data-frac="0.78" data-value="39" data-prefix="" data-suffix="" data-count="companies">
+          <svg aria-hidden="true" viewBox="0 0 96 96"><circle class="tick" cx="18.3" cy="77.7" r="2"></circle><circle class="tick" cx="8.1" cy="61.0" r="2"></circle><circle class="tick" cx="6.5" cy="41.4" r="2"></circle><circle class="tick" cx="14.0" cy="23.3" r="2"></circle><circle class="tick" cx="28.9" cy="10.6" r="2"></circle><circle class="tick" cx="48.0" cy="6.0" r="2"></circle><circle class="tick" cx="67.1" cy="10.6" r="2"></circle><circle class="tick" cx="82.0" cy="23.3" r="2"></circle><circle class="tick" cx="89.5" cy="41.4" r="2"></circle><circle class="tick" cx="87.9" cy="61.0" r="2"></circle><circle class="tick" cx="77.7" cy="77.7" r="2"></circle>
+            <circle cx="48" cy="48" r="34" fill="var(--ring)"></circle>
+            <circle cx="48" cy="48" r="26" fill="#FAFAF8" stroke="rgba(0,0,0,.12)" stroke-width="1"></circle>
+            <g class="ind"><line x1="48" y1="48" x2="48" y2="27" stroke="#111214" stroke-width="4" stroke-linecap="round"></line></g>
+          </svg>
+          <span class="k-num" aria-hidden="true">39</span>
+          <span class="k-label"><span class="sr-only k-sr">39 </span>companies backed</span>
+        </div><div class="knob" data-max="10" data-frac="0.66" data-value="4" data-prefix="" data-suffix="">
+          <svg aria-hidden="true" viewBox="0 0 96 96"><circle class="tick" cx="18.3" cy="77.7" r="2"></circle><circle class="tick" cx="8.1" cy="61.0" r="2"></circle><circle class="tick" cx="6.5" cy="41.4" r="2"></circle><circle class="tick" cx="14.0" cy="23.3" r="2"></circle><circle class="tick" cx="28.9" cy="10.6" r="2"></circle><circle class="tick" cx="48.0" cy="6.0" r="2"></circle><circle class="tick" cx="67.1" cy="10.6" r="2"></circle><circle class="tick" cx="82.0" cy="23.3" r="2"></circle><circle class="tick" cx="89.5" cy="41.4" r="2"></circle><circle class="tick" cx="87.9" cy="61.0" r="2"></circle><circle class="tick" cx="77.7" cy="77.7" r="2"></circle>
+            <circle cx="48" cy="48" r="34" fill="var(--ring)"></circle>
+            <circle cx="48" cy="48" r="26" fill="#B8A9DC"></circle>
+            <g class="ind"><line x1="48" y1="48" x2="48" y2="27" stroke="#111214" stroke-width="4" stroke-linecap="round"></line></g>
+          </svg>
+          <span class="k-num" aria-hidden="true">4</span>
+          <span class="k-label"><span class="sr-only k-sr">4 </span>unicorns funded</span>
+        </div><div class="knob" data-max="25" data-frac="0.8" data-value="20" data-prefix="" data-suffix="">
+          <svg aria-hidden="true" viewBox="0 0 96 96"><circle class="tick" cx="18.3" cy="77.7" r="2"></circle><circle class="tick" cx="8.1" cy="61.0" r="2"></circle><circle class="tick" cx="6.5" cy="41.4" r="2"></circle><circle class="tick" cx="14.0" cy="23.3" r="2"></circle><circle class="tick" cx="28.9" cy="10.6" r="2"></circle><circle class="tick" cx="48.0" cy="6.0" r="2"></circle><circle class="tick" cx="67.1" cy="10.6" r="2"></circle><circle class="tick" cx="82.0" cy="23.3" r="2"></circle><circle class="tick" cx="89.5" cy="41.4" r="2"></circle><circle class="tick" cx="87.9" cy="61.0" r="2"></circle><circle class="tick" cx="77.7" cy="77.7" r="2"></circle>
+            <circle cx="48" cy="48" r="34" fill="var(--ring)"></circle>
+            <circle cx="48" cy="48" r="26" fill="#E8C04A"></circle>
+            <g class="ind"><line x1="48" y1="48" x2="48" y2="27" stroke="#111214" stroke-width="4" stroke-linecap="round"></line></g>
+          </svg>
+          <span class="k-num" aria-hidden="true">20</span>
+          <span class="k-label"><span class="sr-only k-sr">20 </span>board involvements</span>
+        </div><div class="knob" data-max="140" data-frac="0.87" data-value="122" data-prefix="" data-suffix="">
+          <svg aria-hidden="true" viewBox="0 0 96 96"><circle class="tick" cx="18.3" cy="77.7" r="2"></circle><circle class="tick" cx="8.1" cy="61.0" r="2"></circle><circle class="tick" cx="6.5" cy="41.4" r="2"></circle><circle class="tick" cx="14.0" cy="23.3" r="2"></circle><circle class="tick" cx="28.9" cy="10.6" r="2"></circle><circle class="tick" cx="48.0" cy="6.0" r="2"></circle><circle class="tick" cx="67.1" cy="10.6" r="2"></circle><circle class="tick" cx="82.0" cy="23.3" r="2"></circle><circle class="tick" cx="89.5" cy="41.4" r="2"></circle><circle class="tick" cx="87.9" cy="61.0" r="2"></circle><circle class="tick" cx="77.7" cy="77.7" r="2"></circle>
+            <circle cx="48" cy="48" r="34" fill="var(--ring)"></circle>
+            <circle cx="48" cy="48" r="26" fill="#F4622C"></circle>
+            <g class="ind"><line x1="48" y1="48" x2="48" y2="27" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></line></g>
+          </svg>
+          <span class="k-num" aria-hidden="true">122</span>
+          <span class="k-label"><span class="sr-only k-sr">122 </span>beats per minute</span>
+        </div></div>
+      <div class="facts">
+        <div><h3>now.</h3><p>daytime angel + venture partner at <a href="https://creandum.com/">Creandum</a>. nighttime music curator.</p></div>
+        <div><h3>before.</h3><p>founder of <a href="https://www.leeadsadprofit.com/">AdProfit</a> (acq. by <a href="https://www.vo2cap.se/">VO2</a>) + <a href="https://www.crunchbase.com/organization/wrapp">Wrapp</a> (acq. by <a href="https://www.meniga.com/">Meniga</a>) &amp; GP at <a href="https://creandum.com/">Creandum</a>.</p></div>
+        <div><h3>focus.</h3><p>AI infra, dev tools, frontier, enterprise software + consumer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="wrap panel p-paper">
+      <div class="panel-head"><span class="tag">CF-03</span><h2 id="portfolio-title">companies backed.</h2></div>
+      <!--
+        The company list lives in companies.json (name, url, description, colour).
+        Edit that file, in GitHub or Pages CMS, and the live site picks it up.
+        The copy below is only a fallback for local previews, where the browser
+        can't load companies.json; the live site never uses it.
+      -->
+      <ul class="tiles" id="tiles"></ul>
+      <script type="application/json" id="companies-preview">[{"name":"Appcharge","url":"https://appcharge.com","description":"direct-to-consumer payments for mobile apps and games","colour":"#6C47FF"},{"name":"Better Stack","url":"https://betterstack.com","description":"infrastructure for software builders","colour":"#5B63D3"},{"name":"Blockstream","url":"https://blockstream.com","description":"bitcoin infrastructure and security","colour":"#1BA9E1"},{"name":"Calm","url":"https://calm.com","description":"the app for sleep, meditation and relaxation","colour":"#2F80ED"},{"name":"Cast AI","url":"https://cast.ai","description":"AI agents that automate and optimize cloud infrastructure","colour":"#0669FD"},{"name":"Clustree","url":"https://www.cornerstoneondemand.com/","description":"AI skills platform for talent mobility, acquired by Cornerstone","colour":"#FF6A3D"},{"name":"Codesphere","url":"https://codesphere.com","description":"sovereign cloud software for European enterprises","colour":"#814BF6"},{"name":"Compose","url":"https://www.linkedin.com/company/composeim/","description":"a better way to sell on WhatsApp","colour":"#1FA855"},{"name":"Contraline","url":"https://contraline.com","description":"a non-hormonal, reversible contraceptive for men","colour":"#0FA3A3"},{"name":"Cornershop","url":"https://techcrunch.com/2021/06/21/uber-to-become-the-sole-owner-of-grocery-delivery-startup-cornershop/","description":"on-demand grocery, acquired by Uber","colour":"#F2522E"},{"name":"Dija","url":"https://gopuff.com","description":"groceries delivered in minutes, acquired by Gopuff","colour":"#1FC08E"},{"name":"Findify","url":"https://maropost.com/","description":"acquired by Maropost","colour":"#3E8EF7"},{"name":"GoCoin","url":"https://www.crunchbase.com/organization/gocoin","description":"crypto payment processing for merchants","colour":"#F7931A"},{"name":"Gopuff","url":"https://gopuff.com","description":"instant delivery of everyday essentials","colour":"#00A4FF"},{"name":"H Company","url":"https://www.hcompany.ai","description":"frontier AI agents that get work done","colour":"#141414"},{"name":"Hosted.ai","url":"https://hosted.ai","description":"better utilization and monetization of AI clouds","colour":"#12B5A6"},{"name":"Kurrent","url":"https://kurrent.io","description":"an open-source, event-native data platform","colour":"#7A4DFF"},{"name":"Laka","url":"https://laka.co.uk","description":"community-based, transparent mobility insurance","colour":"#FF5A5F"},{"name":"Leap Transit","url":"https://www.crunchbase.com/organization/leap-transit","description":"Uber for bus transportation","colour":"#F5A623"},{"name":"Leap.it","url":"https://www.crunchbase.com/organization/leap2","description":"collaborative search engine","colour":"#8C8D8F"},{"name":"Little Bird","url":"https://www.sprinklr.com/blog/sprinklr-acquires-little-bird-for-influencer-marketing/","description":"finding the real influencers and experts in any field","colour":"#FF6B6B"},{"name":"Lookback","url":"https://lookback.io","description":"user research and usability testing tools","colour":"#5D4DF5"},{"name":"Meditopia","url":"https://meditopia.com","description":"mindfulness and mental health, in your language","colour":"#7B61FF"},{"name":"Mixmax","url":"https://mixmax.com","description":"sales engagement inside Gmail","colour":"#7E4FFF"},{"name":"Navdy","url":"https://www.crunchbase.com/organization/navdy","description":"a heads-up display for your car","colour":"#00B2FF"},{"name":"nexos.ai","url":"https://nexos.ai","description":"a secure, fast AI gateway for enterprises","colour":"#3D5AFE"},{"name":"Orion Labs","url":"https://www.crunchbase.com/organization/orion-labs","description":"voice push-to-talk for frontline teams","colour":"#F15A24"},{"name":"Phil","url":"https://phil.us","description":"making it easier for patients to get their prescriptions","colour":"#6C3FEA"},{"name":"Pipe","url":"https://pipe.com","description":"turning recurring revenue into upfront capital","colour":"#00C389"},{"name":"Planhat","url":"https://planhat.com","description":"the customer platform for success teams","colour":"#1F1F1F"},{"name":"Project Eaden","url":"https://projecteaden.com","description":"plant-based meat that tastes like the real thing","colour":"#D9472B"},{"name":"Reflag","url":"https://reflag.com","description":"feature flagging and product analytics for B2B","colour":"#FFC629"},{"name":"SafetyWing","url":"https://safetywing.com","description":"insurance and benefits for remote workers and nomads","colour":"#2E6BF0"},{"name":"Sickweather","url":"https://www.crunchbase.com/organization/sickweather","description":"illness forecasting, like a weather report for sickness","colour":"#3FB54A"},{"name":"Signpost","url":"https://signpost.com","description":"marketing automation for local businesses","colour":"#F06B2A"},{"name":"Stockeld","url":"https://www.stockeld.com","description":"plant-based cheese that makes you drool","colour":"#F2C94C"},{"name":"Tablelist","url":"https://www.tablelistpro.com/","description":"booking tables and VIP access at nightlife venues","colour":"#7B2FF7"},{"name":"unitQ","url":"https://unitq.com","description":"real-time product quality monitoring from customer feedback","colour":"#4A3AFF"},{"name":"YuLife","url":"https://yulife.com","description":"life insurance that rewards living well","colour":"#7A3CFF"}]</script>
+    </div>
+  </section>
+
+  <section class="sec" id="music" aria-labelledby="dj-title">
+    <div class="wrap panel p-orange">
+      <div class="music-top">
+        <div>
+          <div class="panel-head"><span class="tag">CF-04</span><h2 id="dj-title">c.legs.</h2></div>
+          <p class="music-copy">frequencies organized in patterns of rhythm and melody. the one language that transcends it all. as witnessed mostly in Los Angeles, Sweden and the desert.</p>
+        </div>
+        <figure class="dj-pic"><div class="scr"><img src="c-legs.jpg" width="619" height="619" alt="C.legs, in red and cyan with a black bar across the eyes" loading="lazy" decoding="async"><i class="slice s1" aria-hidden="true"></i><i class="slice s2" aria-hidden="true"></i><i class="flick" aria-hidden="true"></i><i class="flut" aria-hidden="true"></i></div></figure>
+      </div>
+      <div class="deck">
+        <div class="unit">
+          <div class="rocker" role="group" aria-label="play or stop">
+            <button class="rk rk-play" type="button" id="plPlay" aria-pressed="false"><i aria-hidden="true">▶</i>play.</button>
+            <button class="rk rk-stop on" type="button" id="plStop" aria-pressed="true"><i aria-hidden="true">■</i>stop.</button>
+          </div>
+          <div class="tc" id="tc">
+            <div class="tc-cell tc-trk"><div class="tc-win"><span class="seg7" id="plTrack" aria-hidden="true"></span></div><span class="tc-lbl">TRACK</span></div>
+            <div class="tc-cell tc-tm"><div class="tc-win"><span class="seg7" id="plTime" aria-hidden="true"></span></div><span class="tc-lbl">TIME</span></div>
+            <div class="tc-cell tc-st"><div class="tc-win"><i class="tc-led" id="ledPlay"></i><i class="tc-led on" id="ledStop"></i></div><span class="tc-lbl tc-lbl2"><span>PLAY</span><span>STOP</span></span></div>
+            <span class="sr-only" id="plSr" aria-live="polite">stopped</span>
+          </div>
+        </div>
+        <div class="plinks music-links">
+          <a class="plink" href="https://soundcloud.com/dj-c-legs">soundcloud.<i aria-hidden="true">↗</i></a>
+          <a class="plink" href="https://open.spotify.com/artist/7uiGYxPHozeevmbzmbZEqM">spotify.<i aria-hidden="true">↗</i></a>
+          <button class="plink" type="button" id="bookBtn">bookings.<i aria-hidden="true">→</i></button>
+        </div>
+      </div>
+      <div class="sc-host" id="scHost" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap panel p-yellow contact-panel">
+      <div class="panel-head"><span class="tag">CF-05</span><h2 id="contact-title">contact.</h2></div>
+      <div class="contact-grid">
+      <div class="plinks contact-keys">
+        <button class="plink" type="button" id="mailBtn">email.<i aria-hidden="true">→</i></button>
+        <a class="plink" href="https://www.linkedin.com/in/fritjofsson">linkedin.<i aria-hidden="true">↗</i></a>
+        <a class="plink" href="https://x.com/fritjofsson">x.<i aria-hidden="true">↗</i></a>
+      </div>
+      <div class="vfd hello-vfd" aria-hidden="true"><span class="vfd-clock" id="vfdClock">--:--</span><div class="vfd-msg"><span id="pagerText">hej hej.</span><span class="cur" id="pagerCur"></span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fine"><span class="fine-l">© <span class="yr">2026</span> fritjofsson.com <span class="made">made in <a class="flag-a" href="https://en.wikipedia.org/wiki/Flag_of_California"><svg class="flag" viewBox="0 0 16 10" role="img" aria-label="California"><rect width="16" height="10" fill="#FFFFFF"/><rect y="8.4" width="16" height="1.6" fill="#B5202E"/><path d="M2.2 1.2l.35 1 1.05.02-.84.62.31 1-.87-.6-.87.6.31-1-.84-.62 1.05-.02z" fill="#B5202E"/><path d="M5.2 6.9c.1-1 .9-1.7 2-1.8.9-.1 1.6-.4 2.3-.4.8 0 1.4.5 1.6 1.1l.7.1c.3.1.3.5 0 .6l-.5.1-.2.4h-.7l-.1.7h-.7l-.1-.6c-.6.1-1.3.1-1.9 0l-.1.6h-.7l-.1-.7c-.4 0-.7-.1-.9-.3l-.2.3h-.7z" fill="#5B3A1E"/><rect x="4.6" y="7.2" width="7.6" height=".35" fill="#6A8F3A"/></svg></a> or <a class="flag-a" href="https://en.wikipedia.org/wiki/Flag_of_Sweden"><svg class="flag" viewBox="0 0 16 10" role="img" aria-label="Sweden"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg></a>.</span></span><a href="#top">back to top</a></div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BEAT = 60000 / 122, SIXTEENTH = BEAT / 4;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const root = document.documentElement;
+  const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+  const inView = (el, m = 0) => { const r = el.getBoundingClientRect(); return r.bottom > -m && r.top < innerHeight + m; };
+  root.classList.add('js');
+  const YEAR = new Date().getFullYear();
+  document.querySelectorAll('.yr').forEach(e => { e.textContent = YEAR; });
+
+  /* ---------- theme switch ---------- */
+  const tBtn = document.getElementById('themeToggle');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function paintTheme() {
+    const t = root.getAttribute('data-theme');
+    tBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    meta.setAttribute('content', t === 'dark' ? '#1E1F21' : '#E4E4E0');
+  }
+  tBtn.addEventListener('click', () => {
+    const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('cf-theme', t); } catch (e) {}
+    paintTheme();
+  });
+  paintTheme();
+  new MutationObserver(paintTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* ---------- CF-01 display: CF -> Carl Fritjofsson -> C.legs ---------- */
+  const lcd = document.querySelector('.lcd');
+  const lcdText = document.getElementById('lcdText'), lcdCur = document.getElementById('lcdCur'), lcdMode = document.getElementById('lcdMode');
+  const pager = [...document.querySelectorAll('.lcd .pager i')];
+  const WORDS = [{ text: 'CF', mode: '01 MONOGRAM' }, { text: 'Carl Fritjofsson', mode: '02 NAME' }, { text: 'C.legs', mode: '03 DJ' }];
+  function fitLcd() {
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-family:Doto,monospace;font-weight:900;font-size:100px;letter-spacing:.02em';
+    probe.textContent = 'Carl Fritjofsson█';
+    document.body.appendChild(probe);
+    const w = probe.getBoundingClientRect().width; probe.remove();
+    const cs = getComputedStyle(lcd);
+    const avail = lcd.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    lcd.style.setProperty('--lcdfs', clamp(100 * avail / w * 0.96, 24, 92).toFixed(1) + 'px');
+  }
+  const setPage = i => { lcdMode.textContent = WORDS[i].mode; pager.forEach((p, k) => p.classList.toggle('on', k === i)); };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function runDisplay() {
+    if (reduce) { lcdText.textContent = 'Carl Fritjofsson'; setPage(1); lcdCur.classList.add('hold'); return; }
+    lcdText.textContent = '';
+    await wait(900);
+    for (let i = 0; ; i = (i + 1) % WORDS.length) {
+      const w = WORDS[i].text;
+      setPage(i);
+      lcdCur.classList.add('solid');
+      for (let c = 1; c <= w.length; c++) { lcdText.textContent = w.slice(0, c); await wait(SIXTEENTH * 0.75); }
+      lcdCur.classList.remove('solid');
+      await wait(BEAT * (w.length > 4 ? 4 : 3));
+      lcdCur.classList.add('solid');
+      for (let c = w.length - 1; c >= 0; c--) { lcdText.textContent = w.slice(0, c); await wait(SIXTEENTH / 2); }
+      await wait(BEAT / 2);
+    }
+  }
+
+  /* ---------- CF-02 knobs ---------- */
+  const knobEls = document.querySelector('.knobs');
+  const knobs = [...document.querySelectorAll('.knob')].map((el, i) => {
+    let val = +el.dataset.value;
+    if (el.dataset.since) val = YEAR - +el.dataset.since;
+    if (el.dataset.count === 'companies') val = 0;
+    el.querySelector('.k-sr').textContent = (el.dataset.prefix || '') + val + (el.dataset.suffix || '') + ' ';
+    const k = { el, ind: el.querySelector('.ind'), ticks: [...el.querySelectorAll('.tick')], num: el.querySelector('.k-num'),
+      frac: clamp(val / (+el.dataset.max || 1), 0, 1), val, pre: el.dataset.prefix || '', suf: el.dataset.suffix || '', delay: 200 + i * 140, hover: 0, hoverT: 0, lit: -1, beat: i === document.querySelectorAll('.knob').length - 1 };
+    el.addEventListener('pointerenter', () => { k.hoverT = 1; });
+    el.addEventListener('pointerleave', () => { k.hoverT = 0; });
+    return k;
+  });
+  const easeOutBack = p => 1 + 2.3 * Math.pow(p - 1, 3) + 1.3 * Math.pow(p - 1, 2);
+  function setKnob(k, frac, hover, wobble) {
+    k.ind.style.transform = `rotate(${-135 + 270 * clamp(frac, 0, 1.06) + hover * 18 + wobble}deg)`;
+    const n = Math.round(clamp(frac, 0, 1) * 10);
+    if (n !== k.lit) { k.ticks.forEach((t, j) => t.classList.toggle('on', j <= n)); k.lit = n; }
+  }
+  let knobStart = null, knobsShown = false;
+  function zeroKnobs() { knobs.forEach(k => { setKnob(k, 0, 0, 0); k.num.textContent = k.pre + '0' + k.suf; }); }
+  function drawKnobs(t) {
+    if (knobStart === null) return;
+    const kick = Math.exp(-((t % BEAT) / BEAT) * 7);
+    knobs.forEach((k, i) => {
+      const p = clamp((t - knobStart - 150 - i * 130) / 1500, 0, 1);
+      k.hover += (k.hoverT - k.hover) * 0.15;
+      setKnob(k, k.frac * (p > 0 ? easeOutBack(p) : 0), k.hover, k.beat && p >= 1 ? kick * 4 : 0);
+      k.num.textContent = k.pre + Math.round(k.val * (1 - Math.pow(1 - p, 3))) + k.suf;
+    });
+  }
+  function watchKnobs(t) {
+    const r = knobEls.getBoundingClientRect(), vh = innerHeight;
+    const visible = r.top < vh * 0.85 && r.bottom > vh * 0.12;
+    const gone = r.top > vh || r.bottom < 0;
+    if (visible && !knobsShown) { knobsShown = true; knobStart = t; }
+    else if (gone && knobsShown) { knobsShown = false; knobStart = null; zeroKnobs(); }
+  }
+  if (reduce) knobs.forEach(k => { setKnob(k, k.frac, 0, 0); k.num.textContent = k.pre + k.val + k.suf; });
+  else knobs.forEach(k => { k.num.textContent = k.pre + '0' + k.suf; setKnob(k, 0, 0, 0); });
+
+  /* ---------- CF-03 tiles: brand colour grows from where the cursor enters ---------- */
+  const tiles = document.querySelector('.tiles');
+  let tilesIn = false;
+  const onColour = hex => {
+    const v = hex.replace('#', ''), ch = i => parseInt(v.substr(i, 2), 16) / 255;
+    const f = c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    return 0.2126 * f(ch(0)) + 0.7152 * f(ch(2)) + 0.0722 * f(ch(4)) > 0.34 ? '#111214' : '#FFFFFF';
+  };
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+  const hexOk = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#8C8D8F';
+  function renderTiles(list) {
+    list = (Array.isArray(list) ? list : []).filter(c => c && c.name);
+    list.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+    tiles.textContent = '';
+    list.forEach((c, i) => {
+      const li = document.createElement('li'), url = safeUrl(c.url), brand = hexOk(c.colour);
+      const tile = document.createElement(url ? 'a' : 'div');
+      tile.className = 'tile'; if (url) tile.href = url;
+      const nm = document.createElement('span'); nm.className = 't-name'; nm.textContent = c.name; tile.appendChild(nm);
+      if (c.description) { const tg = document.createElement('span'); tg.className = 't-tag'; tg.textContent = c.description; tile.appendChild(tg); }
+      li.style.setProperty('--i', i); li.style.setProperty('--brand', brand); li.style.setProperty('--on', onColour(brand));
+      const at = e => { const r = tile.getBoundingClientRect(); tile.style.setProperty('--x', (e.clientX - r.left) + 'px'); tile.style.setProperty('--y', (e.clientY - r.top) + 'px'); };
+      tile.addEventListener('pointerenter', at); tile.addEventListener('pointerleave', at);
+      tile.addEventListener('focus', () => { tile.style.setProperty('--x', '50%'); tile.style.setProperty('--y', '50%'); });
+      li.appendChild(tile); tiles.appendChild(li);
+    });
+    /* the "companies backed" knob follows the list */
+    const ck = knobs.find(k => k.el.dataset.count === 'companies');
+    if (ck) {
+      ck.val = list.length; ck.frac = clamp(list.length / (+ck.el.dataset.max || 1), 0, 1);
+      ck.el.querySelector('.k-sr').textContent = list.length + ' ';
+      if (reduce) { setKnob(ck, ck.frac, 0, 0); ck.num.textContent = String(ck.val); }
+    }
+    if (tilesIn) tiles.classList.add('in');
+  }
+  const previewList = () => { try { return JSON.parse(document.getElementById('companies-preview').textContent); } catch (e) { return []; } };
+  fetch('companies.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .catch(previewList)
+    .then(renderTiles);
+
+  document.querySelectorAll('.plink').forEach(el => {
+    const at = e => { const r = el.getBoundingClientRect(); el.style.setProperty('--x', (e.clientX - r.left) + 'px'); el.style.setProperty('--y', (e.clientY - r.top) + 'px'); };
+    el.addEventListener('pointerenter', at); el.addEventListener('pointerleave', at);
+  });
+
+  let playing = false;
+
+  /* ---------- CF-05 email: assembled on click, never written in the page ---------- */
+  const addr = () => [99, 97, 114, 108].map(c => String.fromCharCode(c)).join('') + String.fromCharCode(64) + ['fritjofsson', 'com'].join('.');
+  document.getElementById('mailBtn').addEventListener('click', () => { location.href = 'mai' + 'lto:' + addr(); });
+  const bookAddr = () => [99, 108, 101, 103, 115].map(c => String.fromCharCode(c)).join('') + String.fromCharCode(64) + ['fritjofsson', 'com'].join('.');
+  document.getElementById('bookBtn').addEventListener('click', () => { location.href = 'mai' + 'lto:' + bookAddr() + '?subject=Booking%20inquiry'; });
+
+  /* ---------- cursor: a dot, and a ring that glides after it and pulses at 122 BPM ---------- */
+  if (matchMedia('(pointer: fine)').matches) {
+    const dot = document.querySelector('.c-dot'), ring = document.querySelector('.c-ring');
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    root.classList.add('cc');
+    document.addEventListener('mouseleave', () => root.classList.add('c-out'));
+    document.addEventListener('mouseenter', () => root.classList.remove('c-out'));
+    addEventListener('pointermove', e => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY; root.classList.remove('c-out');
+      if (rx < -50) { rx = mx; ry = my; }
+    }, { passive: true });
+    const tick = now => {
+      const k = reduce ? 1 : 0.32;
+      rx += (mx - rx) * k; ry += (my - ry) * k;
+      const pulse = reduce ? 1 : 1 + 0.12 * Math.exp(-((now % BEAT) / BEAT) * 7);
+      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0) scale(${pulse})`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- CF-05 clock: the visitor's local time ---------- */
+  const vfdClock = document.getElementById('vfdClock');
+  const clockTick = () => { const d = new Date(); vfdClock.innerHTML = String(d.getHours()).padStart(2, '0') + '<b>:</b>' + String(d.getMinutes()).padStart(2, '0'); };
+  clockTick(); setInterval(clockTick, 10000);
+
+  /* ---------- CF-05 pager ---------- */
+  const pText = document.getElementById('pagerText'), pCur = document.getElementById('pagerCur');
+  if (reduce) pCur.classList.add('hold');
+  else (async () => {
+    const MSGS = ['hej hej.', 'hello world.', 'knock knock.'];
+    for (let i = 0; ; i = (i + 1) % MSGS.length) {
+      const m = MSGS[i];
+      pText.textContent = ''; pCur.classList.add('solid');
+      for (let c = 1; c <= m.length; c++) { pText.textContent = m.slice(0, c); await wait(SIXTEENTH * 0.75); }
+      pCur.classList.remove('solid');
+      await wait(BEAT * 3);
+      pCur.classList.add('solid');
+      for (let c = m.length - 1; c >= 0; c--) { pText.textContent = m.slice(0, c); await wait(SIXTEENTH / 2); }
+      await wait(BEAT / 2);
+    }
+  })();
+
+  /* ---------- CF-04 player: SoundCloud widget behind play / stop / next ---------- */
+  const SC_URL = 'https://soundcloud.com/dj-c-legs/confessions';
+  const plTime = document.getElementById('plTime'), plTrack = document.getElementById('plTrack');
+  const bPlay = document.getElementById('plPlay'), bStop = document.getElementById('plStop');
+  let widget = null, loading = null, seeked = false;
+  const START_MS = (52 * 60 + 27) * 1000; /* 52:27, from the share link's #t= */
+  let actx = null;
+  /* play / stop: two short cassette-player presses, trimmed from
+     "press button (Cassette player)" by 220bluebulb (Freesound, via Pixabay) */
+  const KEY_SND = {
+    down: 'UklGRgQXAABXQVZFZm10IBAAAAABAAEAwF0AAIC7AAACABAAZGF0YeAWAAAAAAAAAAD///7/AAABAAYA9v/9//n//v8BAPX/DgD6//j/BAD//wEA7v/k/w0ABADp/wYA8P/y//b/AAAaAN7/6/8kAO7/4v8TAPv/AQDm//L/JgCy/+P/EQD0/w4AwP8CAPT/7/8PAPL/2//i/zIAzf8KAP7/9f/0/7D/TADF/wUASgDI/+v/GQD8/7f/IgARAOX/6P8eAMj/1f9NAOj////A//7/3v/0//b/o/82ANT/+//7/8r/5//4/yQA//+w//z/DwDn/3AAqf/I/8D/2/9aALr/2//a/x4Avv+h/8j/eQDN/wn/SQDb/ygAAgDb/0gAsP/E/83/Ef9AAAoBwf+dAIoAzf54/74Adv9MAOv/T/9IACD//QDo/xQAOQAq//n/z/5TAFj/j/8UAG0A6wDf/q8A9f/n/tgAEgAEANYAG/9KADYAQ/5wAIEAVv/7/+YAf/+e/3EA8/5w/p7/JgGa/6EAOAEn/07/iv+A/zsAMwApAEsDEP+J/ScBEf8pAA3/PACc/1b8XABKAeH/XQCGALD/ZABj/qn+tgEG/zEAVgJWAIr+N/4IAA4Aif8XAYr/Ff9sAcH/gv6IAP7+df7rANr+NwHSAJ/9HgFm/0j/ogF/AcEAY/6nAM7/wP8eAIb9eQH8/a4AuAD2/g4CB/xmAaX+TADRAaP9N/9o/nr/zv1wBZr/DABDAqL9s/+G/TsBuv8jAvUAKwB5/0D+VAE6/y3+UgFJ//X8LQEfAFICdgApAoD8rf8gAkz8ewNJAHsBnP+AAXz/Vv8f/mMEEQVH/h0D0vjk/u/97wEH/+H7KQSRApr/kv1uAzf+BwGE/OIDTAWg+8n8BwX++2L6KgQ58tMArwBiAyUCPgNlBp8BRQMb9gn1cOVHA2wSIgzmEpr8mOw17Mzl6RsjJBjsaxZMANDut+/V93Uh69t3ukRPDSi4yFM7JRwPGc3LcQ9FKnyVj87pxlwbF+ZLH3ztNZPmEET/aGx6HyM4gAzRzTo1CBs4YspIt/a2pBn7G+rglyPtE7D6wtHUtOi5aEc/8Q+pDWPhAPCH6HU3l2BwLnYSNByf+XbIrA84scSYZNPn7XUOIhIy+q7IdRPa9kIqzEDSFzcUTvL9OW4EwPKuDfwbwB2w6IDmHA+P+/vO3vlWxszaPD5iMdXsr9w67tHpDSilIMoRQw3O3TP8bA+M6/L6Kgy+5l//jgk08eALnAuf5xLl//u8DagYmP4vAlITxAd0EVH/1/fm+ab52ACP7/T22gSIEpoMhv8I8Vbv7gU/5Ijywwxe/voW1gdjAFwQFQCfD7sODfTY+Ov/3vgt950Kme9B6H4BC/4uBTMB4xBP/CjuIvguAbIgewCv/DwGtgPpBhX6+vri8Q8B+wEr+M74ZP7pC/79ggS6CJEFoAbF8SgJmwkq528D/AraAcv84/KhA1wF9gDk+34BB/pP9vsB2QLbEKr2pvg0Bdr5kQuX/YsAKwtDBF0HK/t76872FgtiAKn23f49A+H4c/5DBq8B6/84/I8IpP2W+1wKwhAqE/HyYPX0Awb/7Qhm+iz6+gZ0+X76C/iJ+ZgAHwKYEcX3Q+7iBVUDRgUYBZkBX/z6Aa0D9AGA/5T3fwQg/Rj65whvChsDMPkx+kv7G/rq+2AEewLFBXYDB/PD//IFqgALBKUG8gCpAUAII/2f+1P5tfkfAoT83P9yAbH+TQKX/bD7Uf7I//sEjQN4AsYAKgHBB8//+P8bA6b+iv5E+VH9gv+b/KD9FABSAy8AWgBF/yIAZQEwA7MEhv/TAgsCQv6d+wH/pQLv/AsCmwBu/IkB2AK5/WP/4wKF/GYCBgPn/s4BAf+i/qcATwGC//sBSQB//XEBEQCp/k8CewHB/U0BSABc/g8A4P5vAX0DMv/8/70BSf4PAiD7t/thAnX9IgSnAvIA8gDr/5z/Nv5kABv8xwMDA14BxgB6+pgCTQGhAvj9mv9uBJT6o/+b/OUDqQSm9uABY/zo/S8MyQDJAZQD4f07Ay3+Gv08AMP+OwBj/qD9zfsgBI8DsvuJAwn/hgHVA3j9ewPFAB8AdP7H/dQBE/3CAE8ANP9HAtr+OAAV//L9aQCjA4YDf/84/ykCwQVw/wP7GwARAgb/Zv7sAvAAMvzy+tP+FQLiAI0BcgNaAlP+6wHlAY7+Cv/c/nkBbQA8/wr91f4bAmz9Mv5WABL8YQE8BIb7WQO5AnX+FQJk/qEEIf82ALwE3P5O/zT5cP9YBYQAmf1JA18BqvQr/bgEQwAGAXsG9P8oAGcCGfvpAkj9Ff8IBrr9YfzI/Df/afwlAuIBfP8GA+D+fQM8AMABSQKP/34CeP0ZAGH9ygEmBPX7ewEy/xMBq/7u+AEC5vyz/dsBWgCIBp3/I/6cAUr+jgJUA9D+2QDRAyf6nPtaAVv7rQFhAa8A5AT4+9L+6wZy/dz6GARjAGr8Rfsl/mgB8v0/BKMDo//W/pT/zAKGA6kDq/z7A64C6fbG/DP9l/9i/cv9hASm/3ECrwHq/jgAE/6rAH///wExA5oA4AHp/ywAiv3n/g4A5f+eABv8dgC2/5T/S/9V/XkFwwH8/Pj/xQB+/BX/YwW+AJ8CNgKRACICqflY+6v//PwEAOUA1QOAAQL81gHa/Y77hgHHAX8EogE1AEv/QftB/zr/AgGIAUT+bAEL/q/8if+u/tYApgOnA20A3wCDAL/85//B/1H9AP/h/7gC5P4I/hQDyP6V/mUBAgGU/7H/tAEi/6b+LP4n/+AALf6NAHMBcwFiAV38FgGoAjf9l/6Q/1UAXP0sAPMCjP9vAP/99QGn/9377wFi/8j+dP5HAfsD/v8gAXj+Sv1t/ij/DACD/B4CFgP6/qkB0v8YANr+fwEOA1L8qgCBAr7/Tf4q+zP9BQA+/7f8iwB/A7b+bP9PA9oBWgFW/t/+3wLL/x4DrP0W/HECDv17AcH/Zv2V/s7/OgPj+3T+LgGoADEB2ABXAd7/NgKaAHX+fvwK/9UAN//p/wv+G//r/2wAIP+J/xoBPQJ1Acv+rgCX/vL/JP/k/+8CzP6VAFT9Sv4LAEv9ZgEzAVcCT/6r/4oC0v57Ab/8ZACpAf79AQMPAvMAOP0s/jr9bPpPALkBd/4b/xYDeP9u/pIBwAFaAPT/QwJmABsARP47/3ACV/y6/Zz/cfxDAokBgACiAKz79gANAQf/JAD6/lQBMAI1AhT/NwHJAUn8hf4n/zr9OP2p/8wCaQBl/W7+2wCRAHr+mgHYApgAlgHD/uP+/AB5AIMANP/8/3D+bf4o/lH9e/6R/jQBrgBHAqwBkwHjAqn9DvyU/jMCev5Z/1b/Lv9fAbr6ZgJ4AXX/0AKA/0sD6fqF/f8BTf4SAr7/vgPL/9f7mv9S/PH9/v/zAt0BRQFXAbX+tADU/df+av7O/UIC0gDf/mn/Pv8Z/v7+gwDTArn+IwE2AmD+rQEe/lYDNgCI/A7/mf2LAS/8kQJrAQr9aQI2/qIAt/zp/ukCZv6NAosA7P+G/yD/IwGd/YYA5gAn/1f9r/6AAbX+DwCk/2cCcQC1/m4CewEG/xD9wwHX/tv9W/+X/28AQPxwAHD/K//lAeT/VwFz//b/2P8//3oCm/5XAPj/GP6jA+3+SABZ/vP8rwFy/SIABwDM/r7+7ABzAgH9zABPAoX+ogFjAGMAGwJS/J/9a/4HAaD/Wf7aBFn9MP4XAIX/PQLR/0MCJQDp//v/Nfxs/zUBtfxb/ygCpP0t/6sClv8B/sYB3ADb/6r/JP9vANgA3ACh/zQBqwCu/zX/+fxi/SH/MwFNALz+SgG3AHj+OAF5AFH/ff7YALEBQ/7lAQ8A7wBz/6f8ggFT/2QAQv+u/6QATv38/oQAgQLa/zUAzADu/+v/Ev7WApsAz/4h/xv+8wBD/p0Ae/6Y/BgCnP8YAoABr/7UATYA/wBXALT/xP8N/+8AAP8/ANj/ov5QANH9XP/fALb+9P97AFMAYgB3AFkEEwH4/3ACL/8DAQH+w/xf/8L+Z/4g/0kAH/5eARABh/87ABv/CwOsAhICbAFB/fH+dABN/iL/hgHbAAv/X//a/bT/7/8j/v8CXAGaAMwAbgEUAsb9iv9NAZMB/v6EAFQBfP2C/qL+Nf/Q/Q8A0AHu/w4AIv8QAfAAyQBQAoL/ugErAzr+kQDU/5/9+QA4ALH/FwD9/nX+AADF/v/99f86AfEBrgDl/4YBRQID/6T/KwCW//b/QAA6AVb+X/8y/43/dQEQ/1UAVAHr/17/vf+0AF4BzgGIATf/DgAz/h7+wQH+/Tr/dADu/2cAIQFKAWkAJgIi/kUARQHj/kICxgAo/wH/9P5jAHsArP5W/w3/WQBY/+n+VwLx/4MBUAJ6AgUAL/9oAcT/NQDp/LsAqwD8/RkB7v+W/8z+QQHg/tT9uADCABMDKwFWADICCABC/nn/0/4B/1P/Af9zAbH/c/8oAp7+/f43Afv/BgFi/8UAIAKBANsBqABi/2v+Uv8QARz+yf75/47+pQD0/mwA0wBVABsEg//OAWkB7P4SAsz+wf8HAGv/v/6C/6v/RP3+/7sAigAVAA8BIAIzAN4AJgC2/18AAAAxAWD/oACTAVP+8v8Y/0v/pQBS/8//2P/6/v3+gADtAMEB1gC0AK0AdwApAXj+zf9I/+//VAFT/lwBlv8p/loBNf8//nj/HAIxAXkA4gBF/zEAff5s/6cADAC4ABYBOgHF/mj/2v9Z/xH/7ADQAeX/6QAe/1IA2P8J/1QCoAB1/wsAdAAy/3n/SQD2/yUAVv8mAFYADgDp/0sBMAGF/p3/7QBpAMz+NP+tAEIA7P9c/0oBZgDL/v0APQBE/8f/+AHtAJf/vwA1//7/2v56/3oAQ/6k/nsA+gEo/wAASgEnARwAHACVArz+IwEQAa3/cgFo/o4AdwBt/nL98v/PAM/+vf+R/ggAc/9wALYCkwANAbABigBpAD8Anv/2AEAA3P6c/4sAf/8q/7b/lf4HAHkAjQB2AOH/TQADAXsALwBcAoMAnf+G/9T/LgAx/z0Aif+IANj/bf9dAHj/igDe/zT/XwClAM7/ogBmAtsAdgDEAa7+wv5dAKP/tADj/p7/GAB6/0kAX/+NACsADwDOAPcAkwA4ALwB2QAcADgA3/7jAPoAd/5y/279hv88ABT/dALg/nAAXQBw//gBVf9xAiABIgC0AbT/tABS/xv/5/6V/vQBTwDh/WYBDgDQ/jsBHwAmAHP/HwCQAPT/6f/N/5sC3gD8/28BJgDA/xwArwDi////pv/R/+L/S/9xAE7/1f8SABj/SQCXAK0BNAEiAAABMwCeAPcAAAAEAX3/Jf/r//b+CACi/rP/AAEi/+T/lQCIAb4A6/+KAJgAYADoAHwBPwBNAF7/PP/u/xT/qf/4/30A8f9DAHUBh/9JAIQAmv/EAWoAyQAAAdz+MgDE/5UAMQBr/jgAf/9W/zAB2P/E/z0BXwB0AGgB7v/N/wYBIf+iAKsAnP8ZAXD/LAA+/w4ADgA+/9IA+f4UASMB6QDyAPD+7wBrAS//Pv+tADgAKwCoAKcAIf+gAMkA0P4A/0L+jgBzALj/zACcAW8ARf8UAYgATQDF/4MATQD2//n/ev/lACL/bP/H/xgAngA8AMUAz/+RABcAuwDy/17/twFcANwAkACe/0wAl//D/xUAUv9P/+7/Iv95AI0ACAB5AB4ARAGX/88A3wD5/i4BfP+z/yYB9P/8/1v/DwAoAC//+gDZAD8A4gB5AIYAtv/7/5f/GAA4AJH+LgC3/yH/7v/i/6b/AwGQAQwAxAFvALP/JAHY/wcAh/9j/1cAof8//18Ao/+j/2cAG//l/+v/8wBLAbv/0AHJAOn/VQDY/7H/Vv9PARr/Lv9zAN/+LwBY//T/xf+z/1AAoABRATj/jgB6AAAAkABDAFoArv+IAI3/Hv9W/7v/kwCgAEUABwAeAe7/w/9VAdz/F/+eANX/oP/O/17/HwA2ALj/Zv/WAO7/qf95/6f/bAA6/3QAf/+nACwAQwDyAeX/mgAe//z/CQE4/9X/zwAkAJD/qv/H/xwArP50AEIAJf+YAFAAXwBe/9//UABvAA8B7QCkAOf/QwDH/wH/tv9r/9L/1QBj/6b/7wACAD7/ZAAKAOz/AAFb/83/KQDE//T///+lACQAy/+U/xwA5/+NAHcAwP8HAar//v99AAf/2P8iAAEAO/9z/30AGwDx/07/YgCVABQAUAARANkA5f9tAFcAOP/o/9f/MwA5AMv/sf9TAEj/tf75/3n/UABBAfH/qADgAC8AQwDl/30AAf9AAG0Aw/5w/1r+SACh/4f/dwAmAGgBGwBtAEgAGwAhACgAegBc/3L/QwAYAOn+qv+n/5n/WgBJ/2n/CAAoANz/agBFAd7/AgHIAJD/XAGH/xcA1//D/gwANP8PAIX/DwBb/zj/AAG7/w8AmgCEAB4AvADo/2z/PACh/+L/VwAXAF7/LwCD/8//EQB4/ysA3v9mAJH/5/+m/+v/ngBH/0UA/v/+/4QAZv96/wYBoAArADoAU/+R/y7/sf89/wUA8gDQ/4MAWv/u/zMAcP9BAD//s/8PAGoArwAW/0P/PABuABUADQBoALb/Uv9XAG7/vv61AMr/z/8SACn/QgBg/5//4v+xAAsAa/+PAX//IwCz/zf/egAk/1gAmv///6j//v40ABb/uP9JAOr/RP8CADQAtv/NADoAcAA8ACsAhwCA//7/iv9Z/3H/7f7O/53/Vf92/1kAvf/K/qEAIgBSALAAyf92ABkAef9Z/+f/qv+0/yUAev+z/1n/ff+P/07/LgCl/7X/pgAFANT/lwABAHX/BwCw/9r/+P+//xUAVf/Z//b/nf/6/zn/KQDQ/7b/iQDT/xIA0v8+ADz/Qf/P/8X+yf8p//T/VgCB/yEACgA1AIH/QQCpAN//JAAgADUArf8m/9D/hf8a/7n/cf8OAPr/yf9DAIv/HwDq/wUAWQCp/0QA8//K//j/Wv+E/43/5f8WAKT/q//9//3/TP/z/w8Aqf8IAOD/+//j/zkAxv+4/9X/X/8NAP7/of/J/wUAqv++/+z/FwD8/9b/LgDf/x4AjP/d/yEAlv8sAMX/vv/N/7b/IADZ/9b/8P+k//b/pf/q/yMApf9SAMr/4P8cAK//DwDf/6P/7f/6/6H//v+x/9P/RADM/+b/3f+//7v/4P8DANv/AgAvAAIAFgDG//j/BADA/0AAqv/b/xAAuP/M/+7/8v+x/ygA3v///z0A1P/y/+L/vv///xoA+f/w/6L/DwDT/8v/GQDB/zEACQACAOj/CQD+/8L/GgDO/xAAwP/a/zoAlv/2//b/3/8hAOb/9//3//T/AAAhAPn/8f9WAOT/9P8mALb/2f/+/9j/4/8MAPP/EwD5/+v/6P/a/zQA6/8pAEsA/f8EAOD/6f/N/+X/3f8KABsA5P/+//L/EwDi/wAADQDd/wAA4v8eAAMAAAAdAO3/DQD9/xAACgDz/wgA8P/r/wwAEADU/+j/CgD2/+L/+f8UAOH/DgAZAPT/DwDy/wkAEQD+//7/AwALAPL/7P/m//j/8f/r//z/DwARAPL/FwDw/+j/FADw/wkACQAAAAEAAgAJAAEA/f/u/wwAAwD7//7/7f8CAAAA/v/7////9v/0//j/8/8KAAcAAwAAAAcABQAAAAUA9v/+/woABgD9//7/AAD4//P/AAD///n/AgABAAQA//8AAAgAAAAAAAEAAQACAP7/AgABAPj/AgD8//v/AQD6/wAA//8BAAAA//8BAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAA=',
+    up: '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'
+  };
+  const keyBuf = {};
+  function loadKeySounds() {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    return Promise.all(Object.keys(KEY_SND).map(k => keyBuf[k] || new Promise(res => {
+      const bin = atob(KEY_SND[k]), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      actx.decodeAudioData(bytes.buffer, buf => { keyBuf[k] = buf; res(buf); }, () => res(null));
+    })));
+  }
+  function clack(down) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      const play = () => {
+        const buf = keyBuf[down ? 'down' : 'up']; if (!buf) return;
+        const src = actx.createBufferSource(), g = actx.createGain(); g.gain.value = 0.9;
+        src.buffer = buf; src.connect(g).connect(actx.destination); src.start();
+      };
+      keyBuf[down ? 'down' : 'up'] ? play() : loadKeySounds().then(play);
+    } catch (e) {}
+  }
+  /* decode early, on the first touch or key press anywhere, so the first click isn't late */
+  addEventListener('pointerdown', () => { try { loadKeySounds(); } catch (e) {} }, { once: true, capture: true });
+  function flip(p) { bPlay.classList.toggle('on', p); bStop.classList.toggle('on', !p); bPlay.setAttribute('aria-pressed', p); bStop.setAttribute('aria-pressed', !p); }
+  const fmt = ms => { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  /* red seven-segment digits */
+  const SEG = {
+    a: '4,2.5 5.5,1 14.5,1 16,2.5 14.5,4 5.5,4', b: '17.5,4 19,5.5 19,15.5 17.5,17 16,15.5 16,5.5',
+    c: '17.5,19 19,20.5 19,30.5 17.5,32 16,30.5 16,20.5', d: '4,33.5 5.5,32 14.5,32 16,33.5 14.5,35 5.5,35',
+    e: '2.5,19 4,20.5 4,30.5 2.5,32 1,30.5 1,20.5', f: '2.5,4 4,5.5 4,15.5 2.5,17 1,15.5 1,5.5',
+    g: '4,18 5.5,16.5 14.5,16.5 16,18 14.5,19.5 5.5,19.5'
+  };
+  const DIG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g', ' ': '' };
+  function setSeg(el, str) {
+    if (el.dataset.v === str) return;
+    el.dataset.v = str;
+    el.innerHTML = [...str].map(ch => ch === ':' ? '<span class="col"><i></i><i></i></span>' :
+      '<svg viewBox="0 0 20 36">' + Object.keys(SEG).map(k => '<polygon points="' + SEG[k] + '"' + ((DIG[ch] || '').includes(k) ? ' class="on"' : '') + '/>').join('') + '</svg>').join('');
+  }
+
+  const tc = document.getElementById('tc'), ledPlay = document.getElementById('ledPlay'), ledStop = document.getElementById('ledStop'), plSr = document.getElementById('plSr');
+  function setMode(m) {
+    const going = m === 'play' || m === 'load' || m === 'err';
+    ledPlay.classList.toggle('on', going); ledPlay.classList.toggle('pulse', going && !reduce);
+    ledStop.classList.toggle('on', !going);
+    tc.classList.toggle('playing', m === 'play');
+    if (m === 'err') setSeg(plTime, '--:--');
+    plSr.textContent = { play: 'playing', stop: 'stopped', load: 'loading', err: 'no signal' }[m];
+  }
+  function setState(p) { playing = p; setMode(p ? 'play' : 'stop'); flip(p); }
+  setSeg(plTrack, '01'); setSeg(plTime, fmt(START_MS));
+  function loadWidget() {
+    if (loading) return loading;
+    loading = new Promise((res, rej) => {
+      setMode('load');
+      const go = () => {
+        const f = document.createElement('iframe');
+        f.title = 'c.legs on SoundCloud';
+        f.allow = 'autoplay';
+        f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(SC_URL) + '&auto_play=true&single_active=false&visual=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false';
+        document.getElementById('scHost').appendChild(f);
+        const w = SC.Widget(f), E = SC.Widget.Events;
+        w.bind(E.READY, () => { widget = w; res(w); });
+        w.bind(E.PLAY, () => { if (!seeked) { seeked = true; w.seekTo(START_MS); } setState(true); w.getCurrentSoundIndex(n => { setSeg(plTrack, String((n || 0) + 1).padStart(2, '0')); }); });
+        w.bind(E.PAUSE, () => setState(false));
+        w.bind(E.FINISH, () => setState(false));
+        w.bind(E.PLAY_PROGRESS, e => { setSeg(plTime, fmt(e.currentPosition)); });
+        w.bind(E.ERROR, () => { setMode('err'); });
+      };
+      if (window.SC && SC.Widget) go();
+      else {
+        const sc = document.createElement('script');
+        sc.src = 'https://w.soundcloud.com/player/api.js';
+        sc.onload = go;
+        sc.onerror = () => { setMode('err'); loading = null; rej(); };
+        document.head.appendChild(sc);
+      }
+    });
+    return loading;
+  }
+  bPlay.addEventListener('click', async () => {
+    if (bPlay.classList.contains('on')) return;
+    clack(true); flip(true); setMode('load');
+    if (widget) { widget.play(); return; }
+    try { await loadWidget(); widget.play(); } catch (e) {}
+  });
+  bStop.addEventListener('click', () => {
+    if (bStop.classList.contains('on')) return;
+    clack(false); setState(false); setSeg(plTime, fmt(START_MS));
+    if (!widget) return;
+    widget.pause(); widget.seekTo(START_MS); seeked = true;
+  });
+
+  /* ---------- CF-01 pads: flash, ripple and a soft thud ---------- */
+  function thud() {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.12);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.45, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.25);
+    } catch (e) {}
+  }
+  /* each pad gets its own drum: kick, snare, hat, rim */
+  function noiseBuf(ms) {
+    const len = Math.floor(actx.sampleRate * ms / 1000), b = actx.createBuffer(1, len, actx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function drum(kind) {
+    if (kind === 'kick') return thud();
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      const t = actx.currentTime, out = actx.destination;
+      const env = (g, peak, dur) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); };
+      if (kind === 'snare') {
+        const n = actx.createBufferSource(); n.buffer = noiseBuf(160);
+        const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 0.7;
+        const g = actx.createGain(); env(g, 0.32, 0.14); n.connect(bp).connect(g).connect(out); n.start(t);
+        const o = actx.createOscillator(), og = actx.createGain(); o.type = 'triangle';
+        o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(170, t + 0.06);
+        env(og, 0.25, 0.08); o.connect(og).connect(out); o.start(t); o.stop(t + 0.1);
+      } else if (kind === 'hat') {
+        const n = actx.createBufferSource(); n.buffer = noiseBuf(60);
+        const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7500;
+        const g = actx.createGain(); env(g, 0.28, 0.045); n.connect(hp).connect(g).connect(out); n.start(t);
+      } else if (kind === 'clap') {
+        /* three tight bursts, then a short tail, like an 808 clap */
+        const n = actx.createBufferSource(); n.buffer = noiseBuf(200);
+        const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1300; bp.Q.value = 1.4;
+        const g = actx.createGain(); g.gain.setValueAtTime(0.0001, t);
+        [0, 0.011, 0.022].forEach(o => { g.gain.setValueAtTime(0.0001, t + o); g.gain.exponentialRampToValueAtTime(0.4, t + o + 0.001); g.gain.exponentialRampToValueAtTime(0.05, t + o + 0.009); });
+        g.gain.setValueAtTime(0.32, t + 0.031); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+        n.connect(bp).connect(g).connect(out); n.start(t); n.stop(t + 0.2);
+      }
+    } catch (e) {}
+  }
+  function hit(k) {
+    k.classList.remove('hit'); void k.offsetWidth; k.classList.add('hit');
+    clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('hit'), 140);
+    if (!reduce) {
+      const r = document.createElement('i'); r.className = 'ripple'; r.setAttribute('aria-hidden', 'true');
+      r.style.setProperty('--cap', getComputedStyle(k).getPropertyValue('--cap'));
+      k.querySelector('.well').appendChild(r); r.addEventListener('animationend', () => r.remove());
+    }
+    drum(k.dataset.drum || 'kick');
+  }
+  document.querySelectorAll('.keys > .key').forEach(k => {
+    k.addEventListener('pointerdown', () => hit(k));
+    k.addEventListener('click', e => { if (e.detail === 0) hit(k); });
+  });
+
+  /* ---------- CF-01 speaker grilles: fill the free space with whole holes, straight rows ---------- */
+  const grilles = [...document.querySelectorAll('.grille-band .holes')];
+  function fitGrilles() {
+    const pitch = innerWidth < 560 ? 10 : 11;
+    grilles.forEach(g => {
+      const band = g.parentElement; g.style.width = g.style.height = '0px';
+      const w = band.clientWidth, h = band.clientHeight;
+      const cols = Math.floor(w / pitch), rows = Math.floor(h / pitch);
+      const ok = rows >= 1 && cols >= 4;
+      g.style.setProperty('--pitch', pitch + 'px');
+      g.style.width = ok ? cols * pitch + 'px' : '0px';
+      g.style.height = ok ? rows * pitch + 'px' : '0px';
+    });
+  }
+
+  /* ---------- scroll ---------- */
+  const bar = document.querySelector('.bar');
+  function onScroll() {
+    bar.classList.toggle('on', document.querySelector('.device').getBoundingClientRect().bottom < 40);
+    root.classList.toggle('scrolled', scrollY > 40);
+    if (!tilesIn && inView(tiles, -120)) { tiles.classList.add('in'); tilesIn = true; }
+  }
+  function resize() { fitLcd(); fitGrilles(); onScroll(); }
+  addEventListener('resize', resize);
+  addEventListener('scroll', onScroll, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  resize();
+  runDisplay();
+  if (!reduce) {
+    let thumping = false;
+    const pic = document.querySelector('.dj-pic');
+    let picLive = false, lastBeat = -1;
+    if (pic) {
+      if (!reduce) root.classList.add('js-pic');
+      new IntersectionObserver(es => es.forEach(e => {
+        picLive = e.isIntersecting; pic.classList.toggle('live', picLive);
+        if (picLive && !reduce) pic.classList.add('pwr');
+      }), { threshold: 0.35 }).observe(pic);
+    }
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const frame = t => {
+      if (pic) {
+        const ph = t % BEAT, on = playing && picLive && !reduce && ph < 90;
+        if (on && Math.floor(t / BEAT) !== lastBeat) {
+          lastBeat = Math.floor(t / BEAT);
+          const a1 = rnd(8, 60), a2 = rnd(30, 85);
+          pic.style.setProperty('--a1', a1 + '%'); pic.style.setProperty('--b1', (100 - a1 - rnd(3, 12)) + '%');
+          pic.style.setProperty('--a2', a2 + '%'); pic.style.setProperty('--b2', Math.max(0, 100 - a2 - rnd(2, 9)) + '%');
+          pic.style.setProperty('--x1', rnd(5, 14) * (Math.random() < .5 ? -1 : 1) + 'px');
+          pic.style.setProperty('--x2', rnd(4, 10) * (Math.random() < .5 ? -1 : 1) + 'px');
+          pic.style.setProperty('--j', rnd(-2, 2) + 'px');
+        }
+        if (on !== pic.classList.contains('glitch')) pic.classList.toggle('glitch', on);
+      }
+      watchKnobs(t);
+      if (knobStart !== null) drawKnobs(t);
+      if (playing && inView(grilles[0], 0)) { const k = 1 + 0.012 * Math.exp(-((t % BEAT) / BEAT) * 6); grilles.forEach(g => { g.style.transform = `scale(${k})`; }); thumping = true; }
+      else if (thumping) { grilles.forEach(g => { g.style.transform = ''; }); thumping = false; }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>

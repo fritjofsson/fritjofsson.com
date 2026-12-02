@@ -1,0 +1,236 @@
+[
+  {
+    "name": "Appcharge",
+    "url": "https://appcharge.com",
+    "description": "direct-to-consumer payments for mobile apps and games",
+    "colour": "#6C47FF"
+  },
+  {
+    "name": "Better Stack",
+    "url": "https://betterstack.com",
+    "description": "infrastructure for software builders",
+    "colour": "#5B63D3"
+  },
+  {
+    "name": "Blockstream",
+    "url": "https://blockstream.com",
+    "description": "bitcoin infrastructure and security",
+    "colour": "#1BA9E1"
+  },
+  {
+    "name": "Calm",
+    "url": "https://calm.com",
+    "description": "the app for sleep, meditation and relaxation",
+    "colour": "#2F80ED"
+  },
+  {
+    "name": "Cast AI",
+    "url": "https://cast.ai",
+    "description": "AI agents that automate and optimize cloud infrastructure",
+    "colour": "#0669FD"
+  },
+  {
+    "name": "Clustree",
+    "url": "https://www.cornerstoneondemand.com/",
+    "description": "AI skills platform for talent mobility, acquired by Cornerstone",
+    "colour": "#FF6A3D"
+  },
+  {
+    "name": "Codesphere",
+    "url": "https://codesphere.com",
+    "description": "sovereign cloud software for European enterprises",
+    "colour": "#814BF6"
+  },
+  {
+    "name": "Compose",
+    "url": "https://www.linkedin.com/company/composeim/",
+    "description": "a better way to sell on WhatsApp",
+    "colour": "#1FA855"
+  },
+  {
+    "name": "Contraline",
+    "url": "https://contraline.com",
+    "description": "a non-hormonal, reversible contraceptive for men",
+    "colour": "#0FA3A3"
+  },
+  {
+    "name": "Cornershop",
+    "url": "https://techcrunch.com/2021/06/21/uber-to-become-the-sole-owner-of-grocery-delivery-startup-cornershop/",
+    "description": "on-demand grocery, acquired by Uber",
+    "colour": "#F2522E"
+  },
+  {
+    "name": "Dija",
+    "url": "https://gopuff.com",
+    "description": "groceries delivered in minutes, acquired by Gopuff",
+    "colour": "#1FC08E"
+  },
+  {
+    "name": "Findify",
+    "url": "https://maropost.com/",
+    "description": "acquired by Maropost",
+    "colour": "#3E8EF7"
+  },
+  {
+    "name": "GoCoin",
+    "url": "https://www.crunchbase.com/organization/gocoin",
+    "description": "crypto payment processing for merchants",
+    "colour": "#F7931A"
+  },
+  {
+    "name": "Gopuff",
+    "url": "https://gopuff.com",
+    "description": "instant delivery of everyday essentials",
+    "colour": "#00A4FF"
+  },
+  {
+    "name": "H Company",
+    "url": "https://www.hcompany.ai",
+    "description": "frontier AI agents that get work done",
+    "colour": "#141414"
+  },
+  {
+    "name": "Hosted.ai",
+    "url": "https://hosted.ai",
+    "description": "better utilization and monetization of AI clouds",
+    "colour": "#12B5A6"
+  },
+  {
+    "name": "Kurrent",
+    "url": "https://kurrent.io",
+    "description": "an open-source, event-native data platform",
+    "colour": "#7A4DFF"
+  },
+  {
+    "name": "Laka",
+    "url": "https://laka.co.uk",
+    "description": "community-based, transparent mobility insurance",
+    "colour": "#FF5A5F"
+  },
+  {
+    "name": "Leap Transit",
+    "url": "https://www.crunchbase.com/organization/leap-transit",
+    "description": "Uber for bus transportation",
+    "colour": "#F5A623"
+  },
+  {
+    "name": "Leap.it",
+    "url": "https://www.crunchbase.com/organization/leap2",
+    "description": "collaborative search engine",
+    "colour": "#8C8D8F"
+  },
+  {
+    "name": "Little Bird",
+    "url": "https://www.sprinklr.com/blog/sprinklr-acquires-little-bird-for-influencer-marketing/",
+    "description": "finding the real influencers and experts in any field",
+    "colour": "#FF6B6B"
+  },
+  {
+    "name": "Lookback",
+    "url": "https://lookback.io",
+    "description": "user research and usability testing tools",
+    "colour": "#5D4DF5"
+  },
+  {
+    "name": "Meditopia",
+    "url": "https://meditopia.com",
+    "description": "mindfulness and mental health, in your language",
+    "colour": "#7B61FF"
+  },
+  {
+    "name": "Mixmax",
+    "url": "https://mixmax.com",
+    "description": "sales engagement inside Gmail",
+    "colour": "#7E4FFF"
+  },
+  {
+    "name": "Navdy",
+    "url": "https://www.crunchbase.com/organization/navdy",
+    "description": "a heads-up display for your car",
+    "colour": "#00B2FF"
+  },
+  {
+    "name": "nexos.ai",
+    "url": "https://nexos.ai",
+    "description": "a secure, fast AI gateway for enterprises",
+    "colour": "#3D5AFE"
+  },
+  {
+    "name": "Orion Labs",
+    "url": "https://www.crunchbase.com/organization/orion-labs",
+    "description": "voice push-to-talk for frontline teams",
+    "colour": "#F15A24"
+  },
+  {
+    "name": "Phil",
+    "url": "https://phil.us",
+    "description": "making it easier for patients to get their prescriptions",
+    "colour": "#6C3FEA"
+  },
+  {
+    "name": "Pipe",
+    "url": "https://pipe.com",
+    "description": "turning recurring revenue into upfront capital",
+    "colour": "#00C389"
+  },
+  {
+    "name": "Planhat",
+    "url": "https://planhat.com",
+    "description": "the customer platform for success teams",
+    "colour": "#1F1F1F"
+  },
+  {
+    "name": "Project Eaden",
+    "url": "https://projecteaden.com",
+    "description": "plant-based meat that tastes like the real thing",
+    "colour": "#D9472B"
+  },
+  {
+    "name": "Reflag",
+    "url": "https://reflag.com",
+    "description": "feature flagging and product analytics for B2B",
+    "colour": "#FFC629"
+  },
+  {
+    "name": "SafetyWing",
+    "url": "https://safetywing.com",
+    "description": "insurance and benefits for remote workers and nomads",
+    "colour": "#2E6BF0"
+  },
+  {
+    "name": "Sickweather",
+    "url": "https://www.crunchbase.com/organization/sickweather",
+    "description": "illness forecasting, like a weather report for sickness",
+    "colour": "#3FB54A"
+  },
+  {
+    "name": "Signpost",
+    "url": "https://signpost.com",
+    "description": "marketing automation for local businesses",
+    "colour": "#F06B2A"
+  },
+  {
+    "name": "Stockeld",
+    "url": "https://www.stockeld.com",
+    "description": "plant-based cheese that makes you drool",
+    "colour": "#F2C94C"
+  },
+  {
+    "name": "Tablelist",
+    "url": "https://www.tablelistpro.com/",
+    "description": "booking tables and VIP access at nightlife venues",
+    "colour": "#7B2FF7"
+  },
+  {
+    "name": "unitQ",
+    "url": "https://unitq.com",
+    "description": "real-time product quality monitoring from customer feedback",
+    "colour": "#4A3AFF"
+  },
+  {
+    "name": "YuLife",
+    "url": "https://yulife.com",
+    "description": "life insurance that rewards living well",
+    "colour": "#7A3CFF"
+  }
+]
