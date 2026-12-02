@@ -340,13 +340,33 @@ html.cc.c-out .c-dot,html.cc.c-out .c-ring{opacity:0}
 .contact-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .env{width:clamp(34px,4.2vw,52px);height:auto;fill:var(--lcd-ink);flex:none;animation:envblink .9836s steps(1,end) infinite}
 @keyframes envblink{0%{opacity:1}50%{opacity:.25}}
-.hello-vfd{width:min(440px,100%);justify-self:end;display:flex;align-items:center;min-height:clamp(64px,8vw,96px);padding:clamp(14px,2vw,22px) clamp(18px,2.4vw,28px);box-shadow:0 0 0 5px rgba(0,0,0,.25),inset 0 2px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.04)}
 .vfd-time{margin-left:auto}
-.vfd-clock{position:absolute;top:8px;right:11px;font-size:10px;letter-spacing:.08em;line-height:1;opacity:.75}
-.vfd-clock b{font-weight:inherit;animation:blink 1s steps(1,end) infinite}
-@media (prefers-reduced-motion:reduce){.vfd-clock b{animation:none}}
-.vfd-msg{font-size:clamp(17px,2.5vw,28px);letter-spacing:.04em;line-height:1.3;white-space:nowrap;min-width:13.5ch;min-height:1.3em}
-@media (max-width:760px){.contact-grid{grid-template-columns:1fr}.hello-vfd{justify-self:center}.contact-keys{justify-content:center;justify-self:center}}
+/* CF-05 modem: status lights, green BPS readout, chunky one-line LCD */
+.mdm{justify-self:end;width:min(100%,320px);cursor:pointer;border-radius:10px;background:#232427;padding:10px 11px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;
+  box-shadow:0 0 0 5px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}
+.mdm-leds{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;align-self:center}
+.mdm-led{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 7px var(--mono);letter-spacing:.08em;color:#8E9095}
+.mdm-led i{width:7px;height:7px;border-radius:50%;background:#3A0B08;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
+.mdm-led.g i{background:#0F2A0C}
+.mdm-led.on i{background:#FF3A22;box-shadow:0 0 6px #FF3A22,0 0 12px rgba(255,58,34,.4)}
+.mdm-led.g.on i{background:#7CF06A;box-shadow:0 0 6px #7CF06A,0 0 12px rgba(124,240,106,.35)}
+.mdm-bps{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mdm-bpsw{height:30px;padding:0 7px;border-radius:4px;background:radial-gradient(120% 150% at 50% 40%,#0A1F0E 0%,#051208 55%,#020803 100%);box-shadow:inset 0 2px 6px rgba(0,0,0,.9),inset 0 0 0 1px rgba(51,255,102,.08);display:flex;align-items:center}
+.mdm-seg{display:flex;gap:2px;transform:skewX(-7deg)}
+.mdm-seg svg{width:10px;height:18px;overflow:visible}
+.mdm-seg polygon{fill:rgba(51,255,102,.06)}
+.mdm-seg polygon.on{fill:#4DFF7C;filter:drop-shadow(0 0 1.5px rgba(77,255,124,.9)) drop-shadow(0 0 5px rgba(77,255,124,.45))}
+.mdm-lbl{font:600 7px var(--mono);letter-spacing:.14em;color:#8E9095}
+.mdm-scr{grid-column:1/-1;position:relative;overflow:hidden;border-radius:6px;padding:9px 10px;background:radial-gradient(120% 150% at 50% 40%,#0A1F0E 0%,#051208 55%,#020803 100%);box-shadow:inset 0 2px 8px rgba(0,0,0,.95),inset 0 0 0 1px rgba(51,255,102,.08)}
+.mdm-scr::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px)}
+.mdm.live .mdm-scr canvas{animation:mdmflick 4.3s steps(1,end) infinite}
+@keyframes mdmflick{0%,96%,100%{opacity:1}97%{opacity:.82}98%{opacity:1}99%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.mdm.live .mdm-scr canvas{animation:none}}
+.mdm-scr canvas{display:block;width:100%;image-rendering:pixelated}
+.mdm-scr::after,.mdm-bpsw::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:linear-gradient(170deg,rgba(255,255,255,.07),transparent 35%),radial-gradient(130% 130% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.mdm-bpsw{position:relative}
+.mdm-grill{grid-column:1/-1;height:6px;background:radial-gradient(circle,#121314 1.5px,transparent 1.9px) 0 0/8px 7px;opacity:.9}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr}.mdm{justify-self:center}.contact-keys{justify-content:center;justify-self:center}}
 @media (max-width:560px){.music-links,.contact-keys{grid-template-columns:1fr;width:100%;justify-self:stretch}.plink{width:100%}}
 @media (prefers-reduced-motion: reduce){.env{animation:none}}
 footer{padding:var(--sgap) var(--pad) 32px}
@@ -521,7 +541,15 @@ footer{padding:var(--sgap) var(--pad) 32px}
         <a class="plink" href="https://www.linkedin.com/in/fritjofsson" target="_blank" rel="noopener">linkedin.<i aria-hidden="true">↗</i></a>
         <a class="plink" href="https://x.com/fritjofsson" target="_blank" rel="noopener">x.<i aria-hidden="true">↗</i></a>
       </div>
-      <div class="vfd hello-vfd" aria-hidden="true"><span class="vfd-clock" id="vfdClock">--:--</span><div class="vfd-msg"><span id="pagerText">hej hej.</span><span class="cur" id="pagerCur"></span></div></div>
+      <div class="mdm" id="mdm" aria-hidden="true" title="dial in">
+        <div class="mdm-leds">
+          <div class="mdm-led" data-k="HS"><i></i>HS</div><div class="mdm-led" data-k="AA"><i></i>AA</div><div class="mdm-led g" data-k="CD"><i></i>CD</div><div class="mdm-led" data-k="OH"><i></i>OH</div>
+          <div class="mdm-led" data-k="RD"><i></i>RD</div><div class="mdm-led" data-k="SD"><i></i>SD</div><div class="mdm-led g" data-k="TR"><i></i>TR</div><div class="mdm-led g" data-k="MR"><i></i>MR</div>
+        </div>
+        <div class="mdm-bps"><div class="mdm-bpsw"><span class="mdm-seg" id="mdmBps"></span></div><span class="mdm-lbl">BPS</span></div>
+        <div class="mdm-scr"><canvas id="mdmDm"></canvas></div>
+        <div class="mdm-grill"></div>
+      </div>
       </div>
     </div>
   </section>
@@ -712,28 +740,6 @@ footer{padding:var(--sgap) var(--pad) 32px}
     requestAnimationFrame(tick);
   }
 
-  /* ---------- CF-05 clock: the visitor's local time ---------- */
-  const vfdClock = document.getElementById('vfdClock');
-  const clockTick = () => { const d = new Date(); vfdClock.innerHTML = String(d.getHours()).padStart(2, '0') + '<b>:</b>' + String(d.getMinutes()).padStart(2, '0'); };
-  clockTick(); setInterval(clockTick, 10000);
-
-  /* ---------- CF-05 pager ---------- */
-  const pText = document.getElementById('pagerText'), pCur = document.getElementById('pagerCur');
-  if (reduce) pCur.classList.add('hold');
-  else (async () => {
-    const MSGS = ['hej hej.', 'hello world.', 'knock knock.'];
-    for (let i = 0; ; i = (i + 1) % MSGS.length) {
-      const m = MSGS[i];
-      pText.textContent = ''; pCur.classList.add('solid');
-      for (let c = 1; c <= m.length; c++) { pText.textContent = m.slice(0, c); await wait(SIXTEENTH * 0.75); }
-      pCur.classList.remove('solid');
-      await wait(BEAT * 3);
-      pCur.classList.add('solid');
-      for (let c = m.length - 1; c >= 0; c--) { pText.textContent = m.slice(0, c); await wait(SIXTEENTH / 2); }
-      await wait(BEAT / 2);
-    }
-  })();
-
   /* ---------- CF-04 player: SoundCloud widget behind play / stop / next ---------- */
   const SC_URL = 'https://soundcloud.com/dj-c-legs/confessions';
   const plTime = document.getElementById('plTime'), plTrack = document.getElementById('plTrack');
@@ -839,6 +845,172 @@ footer{padding:var(--sgap) var(--pad) 32px}
     if (!widget) return;
     widget.pause(); /* keep the position: the next play picks up where it stopped */
   });
+
+  /* ---------- CF-05 modem: idles at ONLINE, dials in with a 90s modem sound on hover or tap ---------- */
+  (() => {
+    /* ---------- 90s modem dial-in sound, synthesized (~5 s, no audio file) ---------- */
+    let soundUntil = 0;
+    const unlock = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} };
+    addEventListener('pointerdown', unlock, { capture: true }); addEventListener('keydown', unlock, { capture: true });
+    function modemSound() {
+      if (!actx || actx.state !== 'running') return false;
+      const t0 = actx.currentTime + 0.03;
+      /* everything goes through a telephone-band filter and a little speaker grit */
+      const line = actx.createBiquadFilter(); line.type = 'bandpass'; line.frequency.value = 1500; line.Q.value = 0.55;
+      const grit = actx.createWaveShaper(), curve = new Float32Array(256);
+      for (let i = 0; i < 256; i++) { const x = i / 128 - 1; curve[i] = Math.tanh(x * 2.2); }
+      grit.curve = curve;
+      const master = actx.createGain(); master.gain.value = 0.55;
+      line.connect(grit).connect(master).connect(actx.destination);
+      const osc = (f, at, d, v, type = 'sine') => {
+        const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0 + at);
+        g.gain.setValueAtTime(0.0001, t0 + at); g.gain.exponentialRampToValueAtTime(v, t0 + at + 0.008);
+        g.gain.setValueAtTime(v, t0 + at + d - 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + d);
+        o.connect(g).connect(line); o.start(t0 + at); o.stop(t0 + at + d + 0.02); return o;
+      };
+      const noise = (at, d, v, f0, f1, q = 0.9, wobble = 0) => {
+        const len = Math.floor(actx.sampleRate * d), b = actx.createBuffer(1, len, actx.sampleRate), x = b.getChannelData(0);
+        for (let i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+        const n = actx.createBufferSource(); n.buffer = b;
+        const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = q;
+        bp.frequency.setValueAtTime(f0, t0 + at); bp.frequency.linearRampToValueAtTime(f1, t0 + at + d);
+        const g = actx.createGain(); g.gain.setValueAtTime(0.0001, t0 + at); g.gain.exponentialRampToValueAtTime(v, t0 + at + 0.03);
+        if (wobble) for (let k = 0.05; k < d - 0.05; k += 0.06) g.gain.setValueAtTime(v * (0.55 + Math.random() * 0.45), t0 + at + k);
+        g.gain.setValueAtTime(v, t0 + at + d - 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + d);
+        n.connect(bp).connect(g).connect(line); n.start(t0 + at); n.stop(t0 + at + d + 0.02);
+      };
+      /* 1. dial tone */
+      osc(350, 0, 0.55, 0.12); osc(440, 0, 0.55, 0.12);
+      /* 2. touch-tone digits */
+      [[697, 1209], [770, 1336], [852, 1477], [941, 1336], [770, 1209], [852, 1336], [697, 1477]].forEach(([a, b], i) => {
+        osc(a, 0.68 + i * 0.13, 0.085, 0.13); osc(b, 0.68 + i * 0.13, 0.085, 0.13);
+      });
+      /* 3. answer tone, with the little phase-reversal clicks */
+      osc(2100, 1.75, 0.75, 0.11);
+      [1.95, 2.2, 2.45].forEach(at => noise(at, 0.02, 0.18, 2100, 2100, 4));
+      /* 4. the "bing-bong" probing tones */
+      osc(1375, 2.55, 0.12, 0.12); osc(2002, 2.7, 0.12, 0.12); osc(1375, 2.85, 0.12, 0.12); osc(2002, 3.0, 0.12, 0.12);
+      osc(980, 3.15, 0.18, 0.13, 'triangle'); osc(1650, 3.15, 0.18, 0.1, 'triangle');
+      /* 5. fast warbling chirps while the modems train */
+      const ch = osc(1200, 3.36, 0.42, 0.09, 'square');
+      for (let k = 0; k < 0.4; k += 0.03) ch.frequency.setValueAtTime(k % 0.06 < 0.03 ? 1200 : 2400, t0 + 3.36 + k);
+      /* line crackle from the moment the other end picks up */
+      const crackle = (at, d, v) => {
+        const len = Math.floor(actx.sampleRate * d), b = actx.createBuffer(1, len, actx.sampleRate), x = b.getChannelData(0);
+        for (let i = 0; i < len; i++) x[i] = Math.random() < 0.0025 ? (Math.random() * 2 - 1) : x[i - 1] * 0.6 || 0;
+        const n = actx.createBufferSource(); n.buffer = b;
+        const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
+        const g = actx.createGain(); g.gain.value = v;
+        n.connect(hp).connect(g).connect(line); n.start(t0 + at); n.stop(t0 + at + d);
+      };
+      crackle(1.7, 4.0, 0.5);
+      /* a static bed under the probing tones and chirps */
+      noise(2.5, 1.3, 0.07, 1800, 2400, 0.4, 1);
+      /* 6. the "kssshhhh": a long, rough scrambled-data hiss with jumpy data warble, then the speaker cuts out */
+      noise(3.75, 1.85, 0.42, 2700, 1600, 0.4, 1);
+      noise(3.75, 1.85, 0.16, 5200, 4200, 0.8, 1);
+      {
+        const len = Math.floor(actx.sampleRate * 1.85), b = actx.createBuffer(1, len, actx.sampleRate), x = b.getChannelData(0);
+        for (let i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+        const n = actx.createBufferSource(); n.buffer = b;
+        const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 3;
+        for (let k = 0; k < 1.85; k += 0.03) bp.frequency.setValueAtTime(700 + Math.random() * 2600, t0 + 3.75 + k);
+        const g = actx.createGain(); g.gain.setValueAtTime(0.0001, t0 + 3.75); g.gain.exponentialRampToValueAtTime(0.3, t0 + 3.8);
+        g.gain.setValueAtTime(0.3, t0 + 5.5); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 5.6);
+        n.connect(bp).connect(g).connect(line); n.start(t0 + 3.75); n.stop(t0 + 5.62);
+      }
+      soundUntil = performance.now() + 5800;
+      return true;
+    }
+
+    /* ---------- green seven-segment BPS readout ---------- */
+    const MSEG = { a: '4,2.5 5.5,1 14.5,1 16,2.5 14.5,4 5.5,4', b: '17.5,4 19,5.5 19,15.5 17.5,17 16,15.5 16,5.5', c: '17.5,19 19,20.5 19,30.5 17.5,32 16,30.5 16,20.5',
+      d: '4,33.5 5.5,32 14.5,32 16,33.5 14.5,35 5.5,35', e: '2.5,19 4,20.5 4,30.5 2.5,32 1,30.5 1,20.5', f: '2.5,4 4,5.5 4,15.5 2.5,17 1,15.5 1,5.5', g: '4,18 5.5,16.5 14.5,16.5 16,18 14.5,19.5 5.5,19.5' };
+    const MDIG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g', ' ': '' };
+    const bps = document.getElementById('mdmBps');
+    const setBps = s => { s = String(s).padStart(5, ' '); bps.innerHTML = [...s].map(ch => '<svg viewBox="0 0 20 36">' + Object.keys(MSEG).map(k => '<polygon points="' + MSEG[k] + '"' + ((MDIG[ch] || '').includes(k) ? ' class="on"' : '') + '/>').join('') + '</svg>').join(''); };
+
+    /* ---------- green dot-matrix screen: one line of 12 characters in a chunky 3x5 font ---------- */
+    const GLYPH = {
+      A: '010101111101101', C: '011100100100011', D: '110101101101110', E: '111100110100111', G: '011100101101011',
+      I: '111010010010111', K: '101101110101101', L: '100100100100111', N: '111101101101101', O: '010101101101010',
+      R: '110101110101101', T: '111010010010010', Y: '101101010010010', 5: '111100110001110', 6: '011100110101010',
+      0: '010101101101010', ' ': '000000000000000', '.': '000000000000010', '#': '111111111111111'
+    };
+    const COLS = 10, ROWS = 1, GW = 3, GH = 5;
+    const dm = document.getElementById('mdmDm'), dx = dm.getContext('2d');
+    let rows = [''], cursorOn = false, cursorRow = -1;
+    function fitDm() {
+      const r = Math.min(devicePixelRatio || 1, 2), w = dm.clientWidth, pitch = w / (COLS * (GW + 1) - 1), h = Math.ceil(pitch * GH);
+      dm.style.height = h + 'px'; dm.width = Math.round(w * r); dm.height = Math.round(h * r); dx.setTransform(r, 0, 0, r, 0, 0); drawDm();
+    }
+    function drawDm() {
+      const w = dm.clientWidth, pitch = w / (COLS * (GW + 1) - 1), dot = pitch * .86;
+      dx.clearRect(0, 0, dm.width, dm.height);
+      let text = rows[0].toUpperCase().padEnd(COLS).slice(0, COLS);
+      if (cursorRow === 0 && cursorOn) { const k = Math.min(rows[0].length, COLS - 1); text = text.slice(0, k) + '#' + text.slice(k + 1); }
+      for (let c = 0; c < COLS; c++) {
+        const g = GLYPH[text[c]] || GLYPH[' '];
+        for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+          const on = g[y * GW + x] === '1';
+          const px = (c * (GW + 1) + x) * pitch, py = y * pitch;
+          dx.fillStyle = on ? '#4DFF7C' : 'rgba(51,255,102,.06)';
+          dx.shadowColor = on ? 'rgba(77,255,124,.85)' : 'transparent'; dx.shadowBlur = on ? pitch * .9 : 0;
+          dx.fillRect(px, py, dot, dot);
+        }
+        /* the unlit gap column between characters, so the grid reads as one LCD */
+        if (c < COLS - 1) for (let y = 0; y < GH; y++) { dx.fillStyle = 'rgba(51,255,102,.03)'; dx.shadowBlur = 0; dx.fillRect((c * (GW + 1) + GW) * pitch, y * pitch, dot, dot); }
+      }
+    }
+    setInterval(() => { if (cursorRow >= 0) { cursorOn = !cursorOn; drawDm(); } }, 500);
+    addEventListener('resize', fitDm);
+
+    /* ---------- lights ---------- */
+    const L = Object.fromEntries([...document.querySelectorAll('.mdm-led')].map(e => [e.dataset.k, e]));
+    const on = (k, v = true) => L[k].classList.toggle('on', v);
+    const set = (t = '', cur = false) => { rows = [t]; cursorRow = cur ? 0 : -1; cursorOn = cur; drawDm(); };
+
+    /* ---------- the loop: idles at ONLINE, dials in again (with sound) on hover ---------- */
+    let gen = 0, wantSound = false;
+    async function cycle(g, withSound) {
+      const live = () => g === gen;
+      const nap = ms => new Promise(r => { const end = performance.now() + ms; const id = setInterval(() => { if (!live() || performance.now() >= end) { clearInterval(id); r(); } }, 40); });
+      const timers = [];
+      const every = (fn, ms) => timers.push(setInterval(fn, ms));
+      try {
+        Object.keys(L).forEach(k => on(k, false)); on('TR'); on('MR'); setBps('-----');
+        if (withSound) { if (!modemSound()) withSound = false; }
+        if (!withSound) { set('READY', true); await nap(2200); if (!live()) return; }
+        on('OH'); set('DIALING');
+        every(() => on('SD', Math.random() < .5), 120);
+        await nap(1700); if (!live()) return;
+        clearInterval(timers.pop()); on('SD', false); on('AA');
+        every(() => { on('RD', Math.random() < .5); on('SD', Math.random() < .45); }, 70);
+        const steps = ['300', '1200', '2400', '9600', '14400', '28800', '33600', '56000'];
+        for (let i = 0; i < steps.length; i++) { setBps(steps[i]); set('CONNECTING'); await nap(480); if (!live()) return; }
+        clearInterval(timers.pop()); on('RD', false); on('SD', false); on('CD'); on('HS');
+        set('CONNECTED'); await nap(1300); if (!live()) return;
+        set('ONLINE', true);
+        every(() => on('RD', Math.random() < .12), 170);
+        await nap(withSound ? 7000 : 5200);
+      } finally { timers.forEach(clearInterval); }
+    }
+    async function run() { for (;;) { const g = gen, s = wantSound; wantSound = false; await cycle(g, s); } }
+    const modem = document.getElementById('mdm');
+    new IntersectionObserver(es => es.forEach(e => modem.classList.toggle('live', e.isIntersecting))).observe(modem);
+    const dialIn = () => {
+      unlock();
+      if (performance.now() < soundUntil) return;          /* already dialing: don't stack */
+      if (!actx || actx.state !== 'running') return;        /* sound not allowed yet: leave the loop alone */
+      wantSound = true; gen++;
+    };
+    modem.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dialIn(); });
+    modem.addEventListener('click', dialIn);
+
+    fitDm();
+    if (reduce) { ['TR', 'MR', 'CD', 'HS', 'OH'].forEach(k => on(k)); setBps('56000'); set('ONLINE'); }
+    else run();
+  })();
 
   /* ---------- CF-01 pads: flash, ripple and a soft thud ---------- */
   function thud() {
