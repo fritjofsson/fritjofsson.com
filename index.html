@@ -837,22 +837,35 @@ footer{padding:var(--sgap) var(--pad) 32px}
   }
   function setState(p) { playing = p; setMode(p ? 'play' : 'stop'); flip(p); }
   setSeg(plTrack, '01'); setSeg(plTime, fmt(START_MS));
+  /* the widget loads silently ahead of time (when CF-04 gets near the screen, or on hover / touch of the deck),
+     so a press of play can start the music straight away, while the browser still counts it as the visitor's own click */
+  let wantPlay = false, seekUntil = 0, watchdog = null;
   function loadWidget() {
     if (loading) return loading;
     loading = new Promise((res, rej) => {
-      setMode('load');
       const go = () => {
         const f = document.createElement('iframe');
         f.title = 'c.legs on SoundCloud';
         f.allow = 'autoplay';
-        f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(SC_URL) + '&auto_play=true&single_active=false&visual=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false';
+        f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(SC_URL) + '&auto_play=false&single_active=false&visual=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false';
         document.getElementById('scHost').appendChild(f);
         const w = SC.Widget(f), E = SC.Widget.Events;
         w.bind(E.READY, () => { widget = w; res(w); });
-        w.bind(E.PLAY, () => { if (!seeked) { seeked = true; w.seekTo(START_MS); } setState(true); w.getCurrentSoundIndex(n => { setSeg(plTrack, String((n || 0) + 1).padStart(2, '0')); }); });
-        w.bind(E.PAUSE, () => setState(false));
-        w.bind(E.FINISH, () => setState(false));
-        w.bind(E.PLAY_PROGRESS, e => { setSeg(plTime, fmt(e.currentPosition)); });
+        w.bind(E.PLAY, () => {
+          clearTimeout(watchdog);
+          if (!wantPlay) { w.pause(); return; }            /* never start on its own */
+          if (!seeked) { seeked = true; seekUntil = Date.now() + 2500; w.seekTo(START_MS); }
+          setState(true);
+          w.getCurrentSoundIndex(n => { setSeg(plTrack, String((n || 0) + 1).padStart(2, '0')); });
+        });
+        w.bind(E.PAUSE, () => {
+          /* SoundCloud can fire a pause while it jumps to 1:35:02 on the first play: keep going instead of popping the key */
+          if (wantPlay && Date.now() < seekUntil) { w.play(); return; }
+          if (wantPlay) { wantPlay = false; }
+          setState(false);
+        });
+        w.bind(E.FINISH, () => { wantPlay = false; setState(false); });
+        w.bind(E.PLAY_PROGRESS, e => { if (e.currentPosition > 1000) setSeg(plTime, fmt(e.currentPosition)); });
         w.bind(E.ERROR, () => { setMode('err'); });
       };
       if (window.SC && SC.Widget) go();
@@ -860,21 +873,40 @@ footer{padding:var(--sgap) var(--pad) 32px}
         const sc = document.createElement('script');
         sc.src = 'https://w.soundcloud.com/player/api.js';
         sc.onload = go;
-        sc.onerror = () => { setMode('err'); loading = null; rej(); };
+        sc.onerror = () => { loading = null; rej(); };
         document.head.appendChild(sc);
       }
     });
     return loading;
   }
+  /* preload: when the music section is within a screen or so, or on the first hover / touch / focus of the deck */
+  const deckEl = bPlay.closest('.deck') || bPlay.parentElement;
+  const preload = () => { loadWidget().catch(() => {}); };
+  ['pointerenter', 'pointerdown', 'focusin', 'touchstart'].forEach(ev => deckEl.addEventListener(ev, preload, { once: true, passive: true }));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); preload(); } }, { rootMargin: '800px 0px' });
+    io.observe(document.getElementById('music'));
+  }
+  function startPlay() {
+    widget.play();
+    /* if the browser swallowed the first start, try once more, then give the key back so the next press works */
+    clearTimeout(watchdog);
+    watchdog = setTimeout(() => {
+      if (playing || !wantPlay) return;
+      widget.play();
+      watchdog = setTimeout(() => { if (!playing && wantPlay) { wantPlay = false; setState(false); } }, 3000);
+    }, 2500);
+  }
   bPlay.addEventListener('click', async () => {
-    if (bPlay.classList.contains('on')) return;
-    clack(true); flip(true); setMode('load');
-    if (widget) { widget.play(); return; }
-    try { await loadWidget(); widget.play(); } catch (e) {}
+    if (playing) return;                                     /* a press while it's still starting retries instead of doing nothing */
+    clack(true); flip(true); setMode('load'); wantPlay = true;
+    if (widget) { startPlay(); return; }
+    try { await Promise.race([loadWidget(), new Promise((_, no) => setTimeout(no, 10000))]); if (wantPlay) startPlay(); }
+    catch (e) { wantPlay = false; setMode('err'); setTimeout(() => setState(false), 2500); }
   });
   bStop.addEventListener('click', () => {
-    if (bStop.classList.contains('on')) return;
-    clack(false); setState(false);
+    if (bStop.classList.contains('on') && !wantPlay) return;
+    clack(false); wantPlay = false; clearTimeout(watchdog); setState(false);
     if (!widget) return;
     widget.pause(); /* keep the position: the next play picks up where it stopped */
   });
