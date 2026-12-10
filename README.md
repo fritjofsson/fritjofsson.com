@@ -1,15 +1,23 @@
 # fritjofsson.com
 
-A single static page. No build step.
+One static page. No build step, no server code.
 
-- `index.html`: the whole site
-- `companies.json`: the CF-03 "companies backed" list
-- `c-legs.jpg`: the C.legs photo in CF-04
-- `.pages.yml`: optional form editor config for Pages CMS
+```
+public/index.html      the whole site
+public/companies.json  the CF-03 "companies backed" list (the CF-02 knob counts it)
+public/c-legs.jpg      the C.legs photo in CF-04
+public/og.png          link preview image
+wrangler.jsonc         Cloudflare config (Worker "dotcom", serves ./public)
+```
+
+## Deploy
+
+Every commit to `main` on GitHub goes live in about a minute (Cloudflare Workers Builds runs `npx wrangler deploy`).
+GitHub is the only source of truth: never deploy from a local copy, and pull before editing.
 
 ## Add a company
 
-Open `companies.json` on GitHub, click the pencil, copy an existing entry and change it:
+Open `public/companies.json` on GitHub, click the pencil, copy an existing entry and change it:
 
 ```json
 {
@@ -20,10 +28,5 @@ Open `companies.json` on GitHub, click the pencil, copy an existing entry and ch
 },
 ```
 
-Watch the commas: every entry ends with `},` except the last one, which ends with `}`.
-Order doesn't matter (the site sorts A-Z), and the "companies backed" knob in CF-02 counts the list itself.
-Leave `url` as `""` for a tile without a link. Commit, and Cloudflare publishes it in about a minute.
-
-## Hosting
-
-Cloudflare Pages, connected to this repo. Framework preset: None. Build command: empty. Build output directory: `/`.
+Every entry ends with `},` except the last one, which ends with `}`. Order doesn't matter (the site sorts A-Z).
+Leave `url` as `""` for a tile without a link. Commit, and it's live in about a minute.

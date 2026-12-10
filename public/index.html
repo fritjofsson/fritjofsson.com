@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes led{0%{opacity:1}25%{opacity:.28}}
 
 /* theme switch */
-.toggle{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:14px;z-index:40;display:flex;align-items:center;gap:7px;height:36px;padding:0 9px 0 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi);font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted);min-height:36px}
+.toggle{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:14px;z-index:40;display:flex;align-items:center;gap:7px;height:36px;padding:0 9px 0 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi);font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted);min-height:36px}
 .track{position:relative;width:38px;height:22px;border-radius:999px;background:var(--key);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--orange);box-shadow:0 1px 0 #B9531F;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .toggle:active .thumb{width:20px}
@@ -328,8 +328,6 @@ html.cc.c-out .c-dot,html.cc.c-out .c-ring{opacity:0}
 .sc-tap{position:absolute;overflow:hidden;z-index:2;opacity:.011;-webkit-tap-highlight-color:transparent}
 .sc-tap iframe{position:absolute;border:0;width:70px;height:70px;transform-origin:0 0}
 .sc-tap.off{pointer-events:none}
-.sc-tap .shield{position:absolute;inset:0;z-index:3;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.sc-tap .shield.thru{pointer-events:none}
 .music-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:start}
 .dj-pic{margin:4px 0 clamp(22px,4vh,34px);width:clamp(180px,22vw,280px);aspect-ratio:1;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 5px rgba(0,0,0,.25)}
 .dj-pic img{display:block;width:100%;height:100%;object-fit:cover}
@@ -529,14 +527,8 @@ footer{padding:var(--sgap) var(--pad) 32px}
   <section class="sec" id="portfolio" aria-labelledby="portfolio-title">
     <div class="wrap panel p-paper">
       <div class="panel-head"><span class="tag">CF-03</span><h2 id="portfolio-title">companies backed.</h2></div>
-      <!--
-        The company list lives in companies.json (name, url, description, colour).
-        Edit that file, in GitHub or Pages CMS, and the live site picks it up.
-        The copy below is only a fallback for local previews, where the browser
-        can't load companies.json; the live site never uses it.
-      -->
+      <!-- tiles come from companies.json (name, url, description, colour): edit that file on GitHub -->
       <ul class="tiles" id="tiles"></ul>
-      <script type="application/json" id="companies-preview">[{"name":"Appcharge","url":"https://appcharge.com","description":"direct-to-consumer payments for mobile apps and games","colour":"#6C47FF"},{"name":"Better Stack","url":"https://betterstack.com","description":"infrastructure for software builders","colour":"#5B63D3"},{"name":"Blockstream","url":"https://blockstream.com","description":"bitcoin infrastructure and security","colour":"#1BA9E1"},{"name":"Calm","url":"https://calm.com","description":"the app for sleep, meditation and relaxation","colour":"#2F80ED"},{"name":"Cast AI","url":"https://cast.ai","description":"AI agents that automate and optimize cloud infrastructure","colour":"#0669FD"},{"name":"Clustree","url":"https://www.cornerstoneondemand.com/","description":"AI skills platform for talent mobility, acquired by Cornerstone","colour":"#FF6A3D"},{"name":"Codesphere","url":"https://codesphere.com","description":"sovereign cloud software for European enterprises","colour":"#814BF6"},{"name":"Compose","url":"https://www.linkedin.com/company/composeim/","description":"a better way to sell on WhatsApp","colour":"#1FA855"},{"name":"Contraline","url":"https://contraline.com","description":"a non-hormonal, reversible contraceptive for men","colour":"#0FA3A3"},{"name":"Cornershop","url":"https://techcrunch.com/2021/06/21/uber-to-become-the-sole-owner-of-grocery-delivery-startup-cornershop/","description":"on-demand grocery, acquired by Uber","colour":"#F2522E"},{"name":"Dija","url":"https://gopuff.com","description":"groceries delivered in minutes, acquired by Gopuff","colour":"#1FC08E"},{"name":"Findify","url":"https://maropost.com/","description":"acquired by Maropost","colour":"#3E8EF7"},{"name":"GoCoin","url":"https://www.crunchbase.com/organization/gocoin","description":"crypto payment processing for merchants","colour":"#F7931A"},{"name":"Gopuff","url":"https://gopuff.com","description":"instant delivery of everyday essentials","colour":"#00A4FF"},{"name":"H Company","url":"https://www.hcompany.ai","description":"frontier AI agents that get work done","colour":"#141414"},{"name":"Hosted.ai","url":"https://hosted.ai","description":"better utilization and monetization of AI clouds","colour":"#12B5A6"},{"name":"Kurrent","url":"https://kurrent.io","description":"an open-source, event-native data platform","colour":"#7A4DFF"},{"name":"Laka","url":"https://laka.co.uk","description":"community-based, transparent mobility insurance","colour":"#FF5A5F"},{"name":"Leap Transit","url":"https://www.crunchbase.com/organization/leap-transit","description":"Uber for bus transportation","colour":"#F5A623"},{"name":"Leap.it","url":"https://www.crunchbase.com/organization/leap2","description":"collaborative search engine","colour":"#8C8D8F"},{"name":"Little Bird","url":"https://www.sprinklr.com/blog/sprinklr-acquires-little-bird-for-influencer-marketing/","description":"finding the real influencers and experts in any field","colour":"#FF6B6B"},{"name":"Lookback","url":"https://lookback.io","description":"user research and usability testing tools","colour":"#5D4DF5"},{"name":"Meditopia","url":"https://meditopia.com","description":"mindfulness and mental health, in your language","colour":"#7B61FF"},{"name":"Mixmax","url":"https://mixmax.com","description":"sales engagement inside Gmail","colour":"#7E4FFF"},{"name":"Navdy","url":"https://www.crunchbase.com/organization/navdy","description":"a heads-up display for your car","colour":"#00B2FF"},{"name":"nexos.ai","url":"https://nexos.ai","description":"a secure, fast AI gateway for enterprises","colour":"#3D5AFE"},{"name":"Orion Labs","url":"https://www.crunchbase.com/organization/orion-labs","description":"voice push-to-talk for frontline teams","colour":"#F15A24"},{"name":"Phil","url":"https://phil.us","description":"making it easier for patients to get their prescriptions","colour":"#6C3FEA"},{"name":"Pipe","url":"https://pipe.com","description":"turning recurring revenue into upfront capital","colour":"#00C389"},{"name":"Planhat","url":"https://planhat.com","description":"the customer platform for success teams","colour":"#1F1F1F"},{"name":"Project Eaden","url":"https://projecteaden.com","description":"plant-based meat that tastes like the real thing","colour":"#D9472B"},{"name":"Reflag","url":"https://reflag.com","description":"feature flagging and product analytics for B2B","colour":"#FFC629"},{"name":"SafetyWing","url":"https://safetywing.com","description":"insurance and benefits for remote workers and nomads","colour":"#2E6BF0"},{"name":"Sickweather","url":"https://www.crunchbase.com/organization/sickweather","description":"illness forecasting, like a weather report for sickness","colour":"#3FB54A"},{"name":"Signpost","url":"https://signpost.com","description":"marketing automation for local businesses","colour":"#F06B2A"},{"name":"Stockeld","url":"https://www.stockeld.com","description":"plant-based cheese that makes you drool","colour":"#F2C94C"},{"name":"Tablelist","url":"https://www.tablelistpro.com/","description":"booking tables and VIP access at nightlife venues","colour":"#7B2FF7"},{"name":"unitQ","url":"https://unitq.com","description":"real-time product quality monitoring from customer feedback","colour":"#4A3AFF"},{"name":"YuLife","url":"https://yulife.com","description":"life insurance that rewards living well","colour":"#7A3CFF"}]</script>
     </div>
   </section>
 
@@ -738,10 +730,9 @@ footer{padding:var(--sgap) var(--pad) 32px}
     }
     if (tilesIn) tiles.classList.add('in');
   }
-  const previewList = () => { try { return JSON.parse(document.getElementById('companies-preview').textContent); } catch (e) { return []; } };
   fetch('companies.json', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .catch(previewList)
+    .catch(() => [])
     .then(renderTiles);
 
   document.querySelectorAll('.plink').forEach(el => {
@@ -859,22 +850,16 @@ footer{padding:var(--sgap) var(--pad) 32px}
     if (m === 'err') setSeg(plTime, '--:--');
     plSr.textContent = { play: 'playing', stop: 'stopped', load: 'loading', err: 'no signal' }[m];
   }
-  function setState(p) { playing = p; setMode(p ? 'play' : 'stop'); flip(p); if (typeof tapBox !== 'undefined' && tapBox) { tapClacked = false; tapBox.classList.toggle('off', p); if (!p) { unthru(); requestAnimationFrame(placeTap); } } }
+  function setState(p) { playing = p; setMode(p ? 'play' : 'stop'); flip(p); if (tapBox) { tapBox.classList.toggle('off', p); if (!p) requestAnimationFrame(placeTap); } }
   setSeg(plTrack, '01'); setSeg(plTime, fmt(START_MS));
   /* the widget loads silently ahead of time (when CF-04 gets near the screen, or on hover / touch of the deck),
      so a press of play can start the music straight away, while the browser still counts it as the visitor's own click */
   let wantPlay = false, seekUntil = 0, watchdog = null;
-  /* iPhone/iPad (every browser there is Safari underneath) only lets the SoundCloud player start sound when the tap reaches
-     the player itself, and only lets this page make the click when the tap reaches the page. One tap has to do both:
-     - the player sits, invisible, exactly under the play key (SoundCloud's own play button blown up to cover it)
-     - on top of it lies a clear shield that belongs to this page. When a finger lands on it, the shield steps aside at once
-       (touchstart, which iOS waits for before it decides where the tap goes), so the tap's click falls through to
-       SoundCloud's play button underneath and starts the set, while the lift of the finger (touchend) still belongs to
-       this page and is allowed to make the click sound.
-     Android and desktop don't need any of this: a press of the key there may start the player directly. */
-  const isIOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const tapMode = isIOS;
-  var tapBox = null, shield = null, thruMode = true, tapClacked = false;   /* thruMode: see below */
+  /* iPhone/iPad (every browser there is Safari underneath) only lets the SoundCloud player start sound when the tap lands
+     on the player itself. So there the player sits, invisible, exactly under the play key (SoundCloud's own play button
+     blown up to cover it) and takes the tap. Android and desktop: a press of the key starts the player directly. */
+  const tapMode = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let tapBox = null;
   function placeTap() {
     if (!tapBox) return;
     const rk = bPlay.closest('.rocker'), r0 = rk.getBoundingClientRect(), r = bPlay.getBoundingClientRect();
@@ -883,44 +868,10 @@ footer{padding:var(--sgap) var(--pad) 32px}
     const f = tapBox.querySelector('iframe');
     if (f) Object.assign(f.style, { left: (w / 2 - 30.5 * k) + 'px', top: (h / 2 - 31.5 * k) + 'px', transform: 'scale(' + k + ')' });
   }
-  /* the shield comes back after each tap, unless SoundCloud never answered a fall-through tap: then it stays out of the way
-     for good and taps go straight to the player (the click still plays, the first tap already woke the sound) */
-  function unthru() { if (shield && !thruMode) shield.classList.remove('thru'); }
   if (tapMode) {
     tapBox = document.createElement('div'); tapBox.className = 'sc-tap'; tapBox.setAttribute('aria-hidden', 'true');
-    /* tested on an iPhone: Safari doesn't pass the fall-through tap on to SoundCloud, so for now the shield stays aside
-       (thruMode) and taps go straight to the player, which reliably starts the set */
-    shield = document.createElement('div'); shield.className = 'shield thru';
-    tapBox.appendChild(shield);
     bPlay.closest('.rocker').appendChild(tapBox);
     addEventListener('resize', () => { if (!playing) placeTap(); });
-    let sx = 0, sy = 0, moved = false;
-    /* not passive: that makes iOS hold the tap until this has run, so the shield is already out of the way when it aims the click */
-    shield.addEventListener('touchstart', e => {
-      const t = e.touches[0]; sx = t.clientX; sy = t.clientY; moved = false;
-      preload();
-      if (widget && !playing) shield.classList.add('thru');
-    }, { passive: false });
-    shield.addEventListener('touchmove', e => {
-      const t = e.touches[0]; if (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) moved = true;
-    }, { passive: true });
-    shield.addEventListener('touchcancel', () => { moved = true; setTimeout(unthru, 500); });
-    shield.addEventListener('touchend', () => {
-      if (moved) { setTimeout(unthru, 500); return; }      /* a scroll that started on the key, not a press */
-      if (playing) return;
-      tapClacked = true; clack(true);                        /* touchend is a real tap on this page: the click is allowed here */
-      if (!shield.classList.contains('thru')) return;        /* player not ready yet: the shield's own click handles it */
-      wantPlay = true; flip(true); setMode('load');
-      clearTimeout(watchdog);
-      watchdog = setTimeout(() => {
-        if (playing || !wantPlay) return;
-        widget.play();                                       /* the tap didn't reach SoundCloud: ask it directly once */
-        watchdog = setTimeout(() => {
-          if (!playing && wantPlay) { wantPlay = false; thruMode = true; setState(false); shield.classList.add('thru'); }
-        }, 4500);
-      }, 1500);
-    });
-    shield.addEventListener('click', () => { if (!shield.classList.contains('thru')) press(); });
   }
   function loadWidget() {
     if (loading) return loading;
@@ -937,7 +888,7 @@ footer{padding:var(--sgap) var(--pad) 32px}
         w.bind(E.PLAY, () => {
           clearTimeout(watchdog);
           if (!wantPlay) {
-            if (tapMode) { wantPlay = true; if (!tapClacked) clack(true); }   /* the tap landed on the hidden player: that's a press of play */
+            if (tapMode) { wantPlay = true; clack(true); }   /* the tap landed on the hidden player: that's a press of play */
             else { w.pause(); return; }                         /* never start on its own */
           }
           if (!seeked) { seeked = true; seekUntil = Date.now() + 2500; w.seekTo(START_MS); }
@@ -986,7 +937,7 @@ footer{padding:var(--sgap) var(--pad) 32px}
   }
   async function press() {
     if (playing) return;                                     /* a press while it's still starting retries instead of doing nothing */
-    if (!tapClacked) clack(true);
+    clack(true);
     flip(true); setMode('load'); wantPlay = true;
     if (widget) { startPlay(); return; }
     try { await Promise.race([loadWidget(), new Promise((_, no) => setTimeout(no, 10000))]); if (wantPlay) startPlay(); }

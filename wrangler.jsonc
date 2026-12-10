@@ -1,0 +1,11 @@
+// fritjofsson.com: a static site. Every file in ./public is served as is; there is no server code.
+// GitHub (fritjofsson/fritjofsson.com, branch main) deploys this on every commit via Cloudflare Workers Builds.
+{
+  "name": "dotcom",
+  "compatibility_date": "2026-12-08",
+  "assets": { "directory": "./public" },
+  "routes": [
+    { "pattern": "fritjofsson.com", "custom_domain": true },
+    { "pattern": "www.fritjofsson.com", "custom_domain": true }
+  ]
+}
