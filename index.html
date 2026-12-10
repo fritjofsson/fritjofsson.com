@@ -806,13 +806,17 @@ footer{padding:var(--sgap) var(--pad) 32px}
          ask for "playback" (Safari 17+) so the click is heard whenever the set is */
       try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      if (actx.state === 'suspended') actx.resume();
+      /* only ever play a click on the spot: a click queued on sound the phone hasn't allowed yet would all come out
+         at once on the next allowed tap (the "stuck cassette" noise), so a click that can't play now is dropped */
+      const k = down ? 'down' : 'up', t0 = performance.now();
       const play = () => {
-        const buf = keyBuf[down ? 'down' : 'up']; if (!buf) return;
+        const buf = keyBuf[k]; if (!buf || actx.state !== 'running' || performance.now() - t0 > 500) return;
         const src = actx.createBufferSource(), g = actx.createGain(); g.gain.value = 0.9;
         src.buffer = buf; src.connect(g).connect(actx.destination); src.start();
       };
-      keyBuf[down ? 'down' : 'up'] ? play() : loadKeySounds().then(play);
+      const ready = () => { keyBuf[k] ? play() : loadKeySounds().then(play); };
+      if (actx.state === 'running') ready();
+      else { const r = actx.resume(); if (r && r.then) r.then(ready, () => {}); }
     } catch (e) {}
   }
   /* decode early, on the first touch or key press anywhere, so the first click isn't late */
@@ -870,7 +874,7 @@ footer{padding:var(--sgap) var(--pad) 32px}
      Android and desktop don't need any of this: a press of the key there may start the player directly. */
   const isIOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const tapMode = isIOS;
-  var tapBox = null, shield = null, thruMode = false, tapClacked = false;
+  var tapBox = null, shield = null, thruMode = true, tapClacked = false;   /* thruMode: see below */
   function placeTap() {
     if (!tapBox) return;
     const rk = bPlay.closest('.rocker'), r0 = rk.getBoundingClientRect(), r = bPlay.getBoundingClientRect();
@@ -884,7 +888,9 @@ footer{padding:var(--sgap) var(--pad) 32px}
   function unthru() { if (shield && !thruMode) shield.classList.remove('thru'); }
   if (tapMode) {
     tapBox = document.createElement('div'); tapBox.className = 'sc-tap'; tapBox.setAttribute('aria-hidden', 'true');
-    shield = document.createElement('div'); shield.className = 'shield';
+    /* tested on an iPhone: Safari doesn't pass the fall-through tap on to SoundCloud, so for now the shield stays aside
+       (thruMode) and taps go straight to the player, which reliably starts the set */
+    shield = document.createElement('div'); shield.className = 'shield thru';
     tapBox.appendChild(shield);
     bPlay.closest('.rocker').appendChild(tapBox);
     addEventListener('resize', () => { if (!playing) placeTap(); });
