@@ -328,6 +328,8 @@ html.cc.c-out .c-dot,html.cc.c-out .c-ring{opacity:0}
 .sc-tap{position:absolute;overflow:hidden;z-index:2;opacity:.011;-webkit-tap-highlight-color:transparent}
 .sc-tap iframe{position:absolute;border:0;width:70px;height:70px;transform-origin:0 0}
 .sc-tap.off{pointer-events:none}
+.sc-tap .shield{position:absolute;inset:0;z-index:3;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sc-tap .shield.thru{pointer-events:none}
 .music-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:start}
 .dj-pic{margin:4px 0 clamp(22px,4vh,34px);width:clamp(180px,22vw,280px);aspect-ratio:1;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 5px rgba(0,0,0,.25)}
 .dj-pic img{display:block;width:100%;height:100%;object-fit:cover}
@@ -800,6 +802,9 @@ footer{padding:var(--sgap) var(--pad) 32px}
   }
   function clack(down) {
     try {
+      /* iPhones treat Web Audio like a game sound and mute it with the silent switch, while the SoundCloud music still plays:
+         ask for "playback" (Safari 17+) so the click is heard whenever the set is */
+      try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
       const play = () => {
@@ -850,16 +855,22 @@ footer{padding:var(--sgap) var(--pad) 32px}
     if (m === 'err') setSeg(plTime, '--:--');
     plSr.textContent = { play: 'playing', stop: 'stopped', load: 'loading', err: 'no signal' }[m];
   }
-  function setState(p) { playing = p; setMode(p ? 'play' : 'stop'); flip(p); if (typeof tapBox !== 'undefined' && tapBox) { tapClacked = false; tapBox.classList.toggle('off', p); if (!p) requestAnimationFrame(placeTap); } }
+  function setState(p) { playing = p; setMode(p ? 'play' : 'stop'); flip(p); if (typeof tapBox !== 'undefined' && tapBox) { tapClacked = false; tapBox.classList.toggle('off', p); if (!p) { unthru(); requestAnimationFrame(placeTap); } } }
   setSeg(plTrack, '01'); setSeg(plTime, fmt(START_MS));
   /* the widget loads silently ahead of time (when CF-04 gets near the screen, or on hover / touch of the deck),
      so a press of play can start the music straight away, while the browser still counts it as the visitor's own click */
   let wantPlay = false, seekUntil = 0, watchdog = null;
-  /* iPhone/iPad (every browser there is Safari underneath) only lets the SoundCloud player start sound when the tap lands
-     inside the player itself. So on touch screens the player sits, invisible, exactly on top of the play key:
-     the visitor's tap hits SoundCloud's own play button, and the key follows along. */
-  const tapMode = matchMedia('(hover: none) and (pointer: coarse)').matches;
-  var tapBox = null;
+  /* iPhone/iPad (every browser there is Safari underneath) only lets the SoundCloud player start sound when the tap reaches
+     the player itself, and only lets this page make the click when the tap reaches the page. One tap has to do both:
+     - the player sits, invisible, exactly under the play key (SoundCloud's own play button blown up to cover it)
+     - on top of it lies a clear shield that belongs to this page. When a finger lands on it, the shield steps aside at once
+       (touchstart, which iOS waits for before it decides where the tap goes), so the tap's click falls through to
+       SoundCloud's play button underneath and starts the set, while the lift of the finger (touchend) still belongs to
+       this page and is allowed to make the click sound.
+     Android and desktop don't need any of this: a press of the key there may start the player directly. */
+  const isIOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const tapMode = isIOS;
+  var tapBox = null, shield = null, thruMode = false, tapClacked = false;
   function placeTap() {
     if (!tapBox) return;
     const rk = bPlay.closest('.rocker'), r0 = rk.getBoundingClientRect(), r = bPlay.getBoundingClientRect();
@@ -868,18 +879,42 @@ footer{padding:var(--sgap) var(--pad) 32px}
     const f = tapBox.querySelector('iframe');
     if (f) Object.assign(f.style, { left: (w / 2 - 30.5 * k) + 'px', top: (h / 2 - 31.5 * k) + 'px', transform: 'scale(' + k + ')' });
   }
-  var tapClacked = false;
+  /* the shield comes back after each tap, unless SoundCloud never answered a fall-through tap: then it stays out of the way
+     for good and taps go straight to the player (the click still plays, the first tap already woke the sound) */
+  function unthru() { if (shield && !thruMode) shield.classList.remove('thru'); }
   if (tapMode) {
-    addEventListener('blur', () => setTimeout(() => {
-      const a = document.activeElement;
-      if (playing || !a || a.tagName !== 'IFRAME' || !tapBox.contains(a)) return;
-      tapClacked = true; wantPlay = true; clack(true); flip(true); setMode('load');
-      clearTimeout(watchdog);                                /* SoundCloud didn't start: give the key back */
-      watchdog = setTimeout(() => { if (!playing) { wantPlay = false; tapClacked = false; setState(false); } }, 5000);
-    }, 0));
     tapBox = document.createElement('div'); tapBox.className = 'sc-tap'; tapBox.setAttribute('aria-hidden', 'true');
+    shield = document.createElement('div'); shield.className = 'shield';
+    tapBox.appendChild(shield);
     bPlay.closest('.rocker').appendChild(tapBox);
     addEventListener('resize', () => { if (!playing) placeTap(); });
+    let sx = 0, sy = 0, moved = false;
+    /* not passive: that makes iOS hold the tap until this has run, so the shield is already out of the way when it aims the click */
+    shield.addEventListener('touchstart', e => {
+      const t = e.touches[0]; sx = t.clientX; sy = t.clientY; moved = false;
+      preload();
+      if (widget && !playing) shield.classList.add('thru');
+    }, { passive: false });
+    shield.addEventListener('touchmove', e => {
+      const t = e.touches[0]; if (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) moved = true;
+    }, { passive: true });
+    shield.addEventListener('touchcancel', () => { moved = true; setTimeout(unthru, 500); });
+    shield.addEventListener('touchend', () => {
+      if (moved) { setTimeout(unthru, 500); return; }      /* a scroll that started on the key, not a press */
+      if (playing) return;
+      tapClacked = true; clack(true);                        /* touchend is a real tap on this page: the click is allowed here */
+      if (!shield.classList.contains('thru')) return;        /* player not ready yet: the shield's own click handles it */
+      wantPlay = true; flip(true); setMode('load');
+      clearTimeout(watchdog);
+      watchdog = setTimeout(() => {
+        if (playing || !wantPlay) return;
+        widget.play();                                       /* the tap didn't reach SoundCloud: ask it directly once */
+        watchdog = setTimeout(() => {
+          if (!playing && wantPlay) { wantPlay = false; thruMode = true; setState(false); shield.classList.add('thru'); }
+        }, 4500);
+      }, 1500);
+    });
+    shield.addEventListener('click', () => { if (!shield.classList.contains('thru')) press(); });
   }
   function loadWidget() {
     if (loading) return loading;
@@ -926,7 +961,8 @@ footer{padding:var(--sgap) var(--pad) 32px}
   }
   /* preload: when the music section is within a screen or so, or on the first hover / touch / focus of the deck */
   const deckEl = bPlay.closest('.deck') || bPlay.parentElement;
-  const preload = () => { loadWidget().catch(() => {}); };
+  /* also decode the two click sounds now, so the first press doesn't wait for them */
+  const preload = () => { loadWidget().catch(() => {}); try { loadKeySounds(); } catch (e) {} };
   ['pointerenter', 'pointerdown', 'focusin', 'touchstart'].forEach(ev => deckEl.addEventListener(ev, preload, { once: true, passive: true }));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); preload(); } }, { rootMargin: '800px 0px' });
@@ -942,17 +978,18 @@ footer{padding:var(--sgap) var(--pad) 32px}
       watchdog = setTimeout(() => { if (!playing && wantPlay) { wantPlay = false; setState(false); } }, 3000);
     }, 2500);
   }
-  bPlay.addEventListener('click', async () => {
+  async function press() {
     if (playing) return;                                     /* a press while it's still starting retries instead of doing nothing */
-    clack(true); flip(true); setMode('load'); wantPlay = true;
+    if (!tapClacked) clack(true);
+    flip(true); setMode('load'); wantPlay = true;
     if (widget) { startPlay(); return; }
     try { await Promise.race([loadWidget(), new Promise((_, no) => setTimeout(no, 10000))]); if (wantPlay) startPlay(); }
     catch (e) { wantPlay = false; setMode('err'); setTimeout(() => setState(false), 2500); }
-  });
+  }
+  bPlay.addEventListener('click', press);
   bStop.addEventListener('click', () => {
     if (bStop.classList.contains('on') && !wantPlay) return;
     clack(false); wantPlay = false; clearTimeout(watchdog); setState(false);
-    if (tapMode) { try { bStop.focus({ preventScroll: true }); } catch (e) {} }
     if (!widget) return;
     widget.pause(); /* keep the position: the next play picks up where it stopped */
   });
