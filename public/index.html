@@ -226,6 +226,13 @@ html.cc.c-out .c-dot,html.cc.c-out .c-ring{opacity:0}
 .t-name{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .t-tag{font-size:13px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .3s ease .05s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .tile:hover .t-tag,.tile:focus-visible .t-tag{opacity:.92;transform:none}
+/* stealth investments: a field of pixels that twinkles; hover and the pixels flood in and the line decodes */
+.tile.stealth{cursor:default}
+.tile.stealth::before{display:none}
+.t-px{position:absolute;left:0;top:0;z-index:-1;image-rendering:pixelated;pointer-events:none}
+.tile.stealth .t-name{font-family:"Silkscreen",var(--mono);font-weight:700;font-size:19px;letter-spacing:.02em;line-height:1}
+.tile.stealth .t-tag{font-family:var(--mono);font-size:12px;letter-spacing:.02em;white-space:pre}
+.tile.stealth.lit{color:var(--tile);border-color:transparent}
 @media (hover:none){.t-tag{opacity:1;transform:none;color:var(--muted)}}
 .js .tiles:not(.in) li{opacity:0;transform:translateY(10px)}
 .tiles.in li{animation:pop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 26ms)}
@@ -475,7 +482,7 @@ footer{padding:var(--sgap) var(--pad) 32px}
           </svg>
           <span class="k-num" aria-hidden="true">$189M</span>
           <span class="k-label"><span class="sr-only k-sr">$189M </span>invested in early&#8209;stage tech</span>
-        </div><div class="knob" data-max="50" data-frac="0.78" data-value="39" data-prefix="" data-suffix="" data-count="companies">
+        </div><div class="knob" data-max="50" data-frac="0.82" data-value="41" data-prefix="" data-suffix="" data-count="companies">
           <svg aria-hidden="true" viewBox="0 0 96 96"><circle class="tick" cx="18.3" cy="77.7" r="2"></circle><circle class="tick" cx="8.1" cy="61.0" r="2"></circle><circle class="tick" cx="6.5" cy="41.4" r="2"></circle><circle class="tick" cx="14.0" cy="23.3" r="2"></circle><circle class="tick" cx="28.9" cy="10.6" r="2"></circle><circle class="tick" cx="48.0" cy="6.0" r="2"></circle><circle class="tick" cx="67.1" cy="10.6" r="2"></circle><circle class="tick" cx="82.0" cy="23.3" r="2"></circle><circle class="tick" cx="89.5" cy="41.4" r="2"></circle><circle class="tick" cx="87.9" cy="61.0" r="2"></circle><circle class="tick" cx="77.7" cy="77.7" r="2"></circle>
             <circle cx="48" cy="48" r="34" fill="var(--ring)"></circle>
             <circle cx="48" cy="48" r="26" fill="#FAFAF8" stroke="rgba(0,0,0,.12)" stroke-width="1"></circle>
@@ -708,17 +715,19 @@ footer{padding:var(--sgap) var(--pad) 32px}
   function renderTiles(list) {
     list = (Array.isArray(list) ? list : []).filter(c => c && c.name);
     list.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+    list = list.filter(c => !c.stealth).concat(list.filter(c => c.stealth));   /* stealth ones last */
     tiles.textContent = '';
     list.forEach((c, i) => {
       const li = document.createElement('li'), url = safeUrl(c.url), brand = hexOk(c.colour);
-      const tile = document.createElement(url ? 'a' : 'div');
-      tile.className = 'tile'; if (url) { tile.href = url; tile.target = '_blank'; tile.rel = 'noopener'; }
+      const tile = document.createElement(url && !c.stealth ? 'a' : 'div');
+      tile.className = 'tile'; if (url && !c.stealth) { tile.href = url; tile.target = '_blank'; tile.rel = 'noopener'; }
       const nm = document.createElement('span'); nm.className = 't-name'; nm.textContent = c.name; tile.appendChild(nm);
       if (c.description) { const tg = document.createElement('span'); tg.className = 't-tag'; tg.textContent = c.description; tile.appendChild(tg); }
       li.style.setProperty('--i', i); li.style.setProperty('--brand', brand); li.style.setProperty('--on', onColour(brand));
       const at = e => { const r = tile.getBoundingClientRect(); tile.style.setProperty('--x', (e.clientX - r.left) + 'px'); tile.style.setProperty('--y', (e.clientY - r.top) + 'px'); };
       tile.addEventListener('pointerenter', at); tile.addEventListener('pointerleave', at);
       tile.addEventListener('focus', () => { tile.style.setProperty('--x', '50%'); tile.style.setProperty('--y', '50%'); });
+      if (c.stealth) stealthTile(tile, i);
       li.appendChild(tile); tiles.appendChild(li);
     });
     /* the "companies backed" knob follows the list */
@@ -729,6 +738,59 @@ footer{padding:var(--sgap) var(--pad) 32px}
       if (reduce) { setKnob(ck, ck.frac, 0, 0); ck.num.textContent = String(ck.val); }
     }
     if (tilesIn) tiles.classList.add('in');
+  }
+  /* stealth tile: a 4px pixel grid on a canvas behind the text. A few pixels twinkle while it's on screen;
+     on hover (or tap) the pixels flood in, in eight chunky steps, and the line under the name decodes from blocks */
+  function stealthTile(tile, seed) {
+    const PX = 4, GLYPH = '\u2588\u2593\u2592\u2591';
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d'), tag = tile.querySelector('.t-tag'), text = tag ? tag.textContent : '';
+    cv.className = 't-px'; cv.setAttribute('aria-hidden', 'true'); tile.prepend(cv); tile.classList.add('stealth'); tile.tabIndex = 0;
+    if (tag) tag.setAttribute('aria-label', text);
+    let s = (seed + 1) * 7919;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const dim = k => rnd() < .02 + .3 * Math.pow(((k % W) / W + ((k / W) | 0) / H) / 2, 2.2) ? .12 + rnd() * .14 : 0;   /* a dithered fade, densest at bottom right */
+    let W = 0, H = 0, lvl = [], rank = [], fill = 0, target = 0, last = 0, raf = 0, seen = false, next = 0, t0 = 0, dirty = true;
+    function size() {
+      const w = Math.ceil(tile.offsetWidth / PX), h = Math.ceil(tile.offsetHeight / PX);
+      if (!w || !h || (w === W && h === H)) return;
+      W = w; H = h; cv.width = W; cv.height = H; cv.style.width = W * PX + 'px'; cv.style.height = H * PX + 'px';
+      lvl = Array.from({ length: W * H }, (_, k) => dim(k));
+      const order = lvl.map((_, k) => k);
+      for (let k = order.length - 1; k > 0; k--) { const j = (rnd() * (k + 1)) | 0; [order[k], order[j]] = [order[j], order[k]]; }
+      rank = new Float32Array(W * H); order.forEach((k, n) => { rank[k] = n / (W * H); });
+      dirty = true; go();
+    }
+    function draw() {
+      const f = Math.floor(fill * 8) / 8;
+      cx.clearRect(0, 0, W, H); cx.fillStyle = getComputedStyle(tile).getPropertyValue('--ink').trim() || '#111214';
+      for (let k = 0; k < W * H; k++) { const a = rank[k] < f ? 1 : lvl[k]; if (a) { cx.globalAlpha = a; cx.fillRect(k % W, (k / W) | 0, 1, 1); } }
+      cx.globalAlpha = 1; dirty = false;
+    }
+    function decode() {
+      if (!tag) return;
+      const lit = tile.classList.contains('lit'), p = lit ? Math.min(1, (performance.now() - t0) / 650) : 1, n = Math.floor(p * text.length);
+      let out = text.slice(0, n);
+      for (let k = n; k < text.length; k++) out += text[k] === ' ' ? ' ' : GLYPH[(rnd() * 4) | 0];
+      if (tag.textContent !== out) tag.textContent = out;
+      return p < 1;
+    }
+    function tick(t) {
+      raf = 0; const dt = Math.min(64, t - (last || t)); last = t;
+      if (fill !== target) { fill = target > fill ? Math.min(1, fill + dt / 420) : Math.max(0, fill - dt / 320); dirty = true; }
+      if (seen && !reduce && t > next) { next = t + 240; for (let n = 0; n < 5; n++) { const k = (rnd() * W * H) | 0; lvl[k] = dim(k); } dirty = true; }
+      const decoding = decode();
+      if (dirty) draw();
+      if ((seen && !reduce) || fill !== target || decoding) go(); else last = 0;
+    }
+    function go() { if (!raf) raf = requestAnimationFrame(tick); }
+    const on = () => { if (target) return; target = reduce ? (fill = 1) : 1; t0 = reduce ? 0 : performance.now(); tile.classList.add('lit'); dirty = true; go(); };
+    const off = () => { target = 0; if (reduce) fill = 0; tile.classList.remove('lit'); dirty = true; go(); };
+    tile.addEventListener('pointerenter', on); tile.addEventListener('pointerleave', off);
+    tile.addEventListener('focus', on); tile.addEventListener('blur', off);
+    if ('ResizeObserver' in window) new ResizeObserver(size).observe(tile);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) go(); }).observe(tile); else seen = true;
+    new MutationObserver(() => { dirty = true; go(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    requestAnimationFrame(size);
   }
   fetch('companies.json', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))

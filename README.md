@@ -30,3 +30,15 @@ Open `public/companies.json` on GitHub, click the pencil, copy an existing entry
 
 Every entry ends with `},` except the last one, which ends with `}`. Order doesn't matter (the site sorts A-Z).
 Leave `url` as `""` for a tile without a link. Commit, and it's live in about a minute.
+
+## Stealth investments
+
+A stealth company is an entry with `"stealth": true` (name "Stealth", no url, no colour). It shows as a pixel tile
+at the end of the list and counts toward the "companies backed" knob, which always equals the number of entries.
+
+```json
+{ "name": "Stealth", "description": "still under wraps", "stealth": true },
+```
+
+When adding a company, first ask Carl: is it one of the stealth companies coming out of stealth
+(replace one stealth entry, the count stays the same) or a new investment (add an entry, the count goes up by one)?

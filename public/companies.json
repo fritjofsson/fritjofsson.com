@@ -232,5 +232,15 @@
     "url": "https://yulife.com",
     "description": "life insurance that rewards living well",
     "colour": "#7A3CFF"
+  },
+  {
+    "name": "Stealth",
+    "description": "still under wraps",
+    "stealth": true
+  },
+  {
+    "name": "Stealth",
+    "description": "more soon",
+    "stealth": true
   }
 ]
