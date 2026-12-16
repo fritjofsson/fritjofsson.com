@@ -226,12 +226,12 @@ html.cc.c-out .c-dot,html.cc.c-out .c-ring{opacity:0}
 .t-name{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .t-tag{font-size:13px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .3s ease .05s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .tile:hover .t-tag,.tile:focus-visible .t-tag{opacity:.92;transform:none}
-/* stealth investments: a field of pixels that twinkles; hover and the pixels flood in and the line decodes */
+/* stealth investments: a field of pixels that twinkles behind a blurred name; hover and the pixels flood in and "TBA..." decodes */
 .tile.stealth{cursor:default}
 .tile.stealth::before{display:none}
 .t-px{position:absolute;left:0;top:0;z-index:-1;image-rendering:pixelated;pointer-events:none}
-.tile.stealth .t-name{font-family:"Silkscreen",var(--mono);font-weight:700;font-size:19px;letter-spacing:.02em;line-height:1}
-.tile.stealth .t-tag{font-family:var(--mono);font-size:12px;letter-spacing:.02em;white-space:pre}
+.tile.stealth .t-name{filter:blur(5px);transition:filter .3s steps(4,end);user-select:none}
+.tile.stealth.lit .t-name{filter:none}
 .tile.stealth.lit{color:var(--tile);border-color:transparent}
 @media (hover:none){.t-tag{opacity:1;transform:none;color:var(--muted)}}
 .js .tiles:not(.in) li{opacity:0;transform:translateY(10px)}
@@ -727,7 +727,7 @@ footer{padding:var(--sgap) var(--pad) 32px}
       const at = e => { const r = tile.getBoundingClientRect(); tile.style.setProperty('--x', (e.clientX - r.left) + 'px'); tile.style.setProperty('--y', (e.clientY - r.top) + 'px'); };
       tile.addEventListener('pointerenter', at); tile.addEventListener('pointerleave', at);
       tile.addEventListener('focus', () => { tile.style.setProperty('--x', '50%'); tile.style.setProperty('--y', '50%'); });
-      if (c.stealth) stealthTile(tile, i);
+      if (c.stealth) stealthTile(tile);
       li.appendChild(tile); tiles.appendChild(li);
     });
     /* the "companies backed" knob follows the list */
@@ -739,14 +739,15 @@ footer{padding:var(--sgap) var(--pad) 32px}
     }
     if (tilesIn) tiles.classList.add('in');
   }
-  /* stealth tile: a 4px pixel grid on a canvas behind the text. A few pixels twinkle while it's on screen;
-     on hover (or tap) the pixels flood in, in eight chunky steps, and the line under the name decodes from blocks */
-  function stealthTile(tile, seed) {
-    const PX = 4, GLYPH = '\u2588\u2593\u2592\u2591';
-    const cv = document.createElement('canvas'), cx = cv.getContext('2d'), tag = tile.querySelector('.t-tag'), text = tag ? tag.textContent : '';
+  /* stealth tile, every one the same: a 4px pixel grid on a canvas behind a blurred name. A few pixels twinkle while
+     it's on screen; on hover (or tap) the pixels flood in, in eight chunky steps, the blur clears and "TBA..." decodes from blocks */
+  function stealthTile(tile) {
+    const PX = 4, GLYPH = '\u2588\u2593\u2592\u2591', HIDDEN = 'Under wraps', text = 'TBA...';
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d'), tag = tile.querySelector('.t-name');
     cv.className = 't-px'; cv.setAttribute('aria-hidden', 'true'); tile.prepend(cv); tile.classList.add('stealth'); tile.tabIndex = 0;
-    if (tag) tag.setAttribute('aria-label', text);
-    let s = (seed + 1) * 7919;
+    tile.querySelectorAll('.t-tag').forEach(e => e.remove());
+    tag.textContent = HIDDEN; tag.setAttribute('aria-hidden', 'true'); tile.setAttribute('aria-label', 'stealth company, to be announced');
+    let s = 7919;
     const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
     const dim = k => rnd() < .02 + .3 * Math.pow(((k % W) / W + ((k / W) | 0) / H) / 2, 2.2) ? .12 + rnd() * .14 : 0;   /* a dithered fade, densest at bottom right */
     let W = 0, H = 0, lvl = [], rank = [], fill = 0, target = 0, last = 0, raf = 0, seen = false, next = 0, t0 = 0, dirty = true;
@@ -768,7 +769,9 @@ footer{padding:var(--sgap) var(--pad) 32px}
     }
     function decode() {
       if (!tag) return;
-      const lit = tile.classList.contains('lit'), p = lit ? Math.min(1, (performance.now() - t0) / 650) : 1, n = Math.floor(p * text.length);
+      const lit = tile.classList.contains('lit');
+      if (!lit) { if (tag.textContent !== HIDDEN) tag.textContent = HIDDEN; return false; }
+      const p = Math.min(1, (performance.now() - t0) / 450), n = Math.floor(p * text.length);
       let out = text.slice(0, n);
       for (let k = n; k < text.length; k++) out += text[k] === ' ' ? ' ' : GLYPH[(rnd() * 4) | 0];
       if (tag.textContent !== out) tag.textContent = out;

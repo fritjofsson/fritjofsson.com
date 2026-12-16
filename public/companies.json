@@ -235,12 +235,10 @@
   },
   {
     "name": "Stealth",
-    "description": "still under wraps",
     "stealth": true
   },
   {
     "name": "Stealth",
-    "description": "more soon",
     "stealth": true
   }
 ]
