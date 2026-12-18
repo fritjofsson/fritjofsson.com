@@ -72,12 +72,12 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 /* sunrise: a dawn in the site's own colours rises behind the page as you scroll, fully up at the bottom.
    A fixed layer under everything; scrolling only changes its opacity and position, so it costs nothing to draw. */
-:root{--dawn-k:.7}
+:root{--dawn-k:.8}
 :root[data-theme="dark"]{--dawn-k:1}
 .dawn{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:calc(var(--rise,0) * var(--dawn-k))}
-.dawn::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(255,196,84,.66) 0%,rgba(240,150,120,.44) 14%,rgba(176,90,180,.36) 32%,rgba(118,72,190,.26) 54%,rgba(86,62,170,.13) 74%,transparent 96%)}
+.dawn::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(255,200,80,.85) 0%,rgba(248,150,118,.6) 14%,rgba(190,90,195,.48) 32%,rgba(128,74,205,.32) 54%,rgba(86,62,170,.13) 74%,transparent 96%)}
 .dawn::after{content:"";position:absolute;left:50%;bottom:0;width:120vmax;height:120vmax;margin-left:-60vmax;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,238,160,1) 0,rgba(245,208,92,.7) 9%,rgba(232,178,110,.32) 22%,transparent 50%);
+  background:radial-gradient(circle,rgba(255,244,175,1) 0,rgba(255,214,92,.85) 9%,rgba(244,180,104,.42) 22%,transparent 50%);
   transform:translateY(calc(60vmax + (1 - var(--rise,0)) * 18vmax))}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{background:var(--bg);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .35s ease,color .35s ease}
