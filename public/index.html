@@ -72,12 +72,12 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 /* sunrise: a dawn in the site's own colours rises behind the page as you scroll, fully up at the bottom.
    A fixed layer under everything; scrolling only changes its opacity and position, so it costs nothing to draw. */
-:root{--dawn-k:.55}
+:root{--dawn-k:.7}
 :root[data-theme="dark"]{--dawn-k:1}
 .dawn{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:calc(var(--rise,0) * var(--dawn-k))}
-.dawn::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(255,196,84,.46) 0%,rgba(236,150,120,.28) 14%,rgba(170,90,175,.22) 32%,rgba(112,70,180,.15) 52%,rgba(80,60,160,.06) 68%,transparent 82%)}
+.dawn::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(255,196,84,.66) 0%,rgba(240,150,120,.44) 14%,rgba(176,90,180,.36) 32%,rgba(118,72,190,.26) 54%,rgba(86,62,170,.13) 74%,transparent 96%)}
 .dawn::after{content:"";position:absolute;left:50%;bottom:0;width:120vmax;height:120vmax;margin-left:-60vmax;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,236,150,.9) 0,rgba(240,205,90,.55) 8%,rgba(225,175,110,.22) 20%,transparent 48%);
+  background:radial-gradient(circle,rgba(255,238,160,1) 0,rgba(245,208,92,.7) 9%,rgba(232,178,110,.32) 22%,transparent 50%);
   transform:translateY(calc(60vmax + (1 - var(--rise,0)) * 18vmax))}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{background:var(--bg);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .35s ease,color .35s ease}
@@ -409,6 +409,9 @@ html.cc.c-out .c-dot,html.cc.c-out .c-ring{opacity:0}
 footer{padding:var(--sgap) var(--pad) 32px}
 .fine{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:12px;color:var(--muted)}
 .fine a:hover{color:var(--ink)}
+/* at the bottom of the page in dark mode the footer sits on the sunrise: dark text there, like on the yellow contact card */
+:root[data-theme="dark"] footer .fine{color:rgba(17,18,20,.72)}
+:root[data-theme="dark"] footer .fine a:hover{color:#111214}
 .fine-l{display:inline-flex;align-items:center;gap:8px}
 
 
@@ -1275,11 +1278,11 @@ footer{padding:var(--sgap) var(--pad) 32px}
     root.classList.toggle('scrolled', scrollY > 40);
     if (!tilesIn && inView(tiles, -120)) { tiles.classList.add('in'); tilesIn = true; }
   }
-  /* the sunrise follows how far down the page you are: nothing in the first tenth, all the way up at the bottom */
+  /* the sunrise follows how far down the page you are: it starts with the first scroll and is all the way up a little before the bottom */
   const dawn = document.querySelector('.dawn');
   function rise() {
     const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, scrollY / max) : 0;
-    dawn.style.setProperty('--rise', Math.pow(Math.max(0, (p - .1) / .9), 1.5).toFixed(3));
+    dawn.style.setProperty('--rise', Math.min(1, Math.pow(p / .9, .8)).toFixed(3));
   }
   addEventListener('scroll', rise, { passive: true });
   function resize() { fitLcd(); fitGrilles(); onScroll(); rise(); }
